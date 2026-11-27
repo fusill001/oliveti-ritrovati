@@ -257,6 +257,51 @@ body {
 .wa_fixed a:hover { transform: scale(1.1); }
 .wa_fixed svg { width: 28px; height: 28px; fill: #fff; }
 
+/* Annuncio vendita e preordini di Natale */
+.campaign_notice {
+  position: relative;
+  z-index: 20;
+  padding: clamp(1.5rem, 5vw, 5rem) 1.25rem;
+  background: #1A2E1A;
+  color: #F5F0E8;
+}
+.campaign_notice_inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 68rem;
+  margin: 0 auto;
+}
+.campaign_notice h2 {
+  margin: 0 0 1rem;
+  color: inherit;
+  font: 700 clamp(2.1rem, 5vw, 3.5rem)/1.1 'Salmond', serif;
+  text-transform: none;
+}
+.campaign_notice p {
+  margin: 0 0 1rem;
+  font: 500 1rem/1.6 'GraphikX', sans-serif;
+}
+.campaign_notice p strong { color: #C4A84A; }
+.campaign_notice img { display: block; width: 100%; height: auto; }
+.campaign_notice_actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.campaign_notice_actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #C4A84A;
+  color: #F5F0E8;
+  font: 500 .9rem/1.4 'GraphikX', sans-serif;
+  text-decoration: none;
+}
+.campaign_notice_actions .campaign_primary { background: #C4A84A; color: #1A2E1A; }
+.campaign_notice_actions a:focus-visible { outline: 2px solid #F5F0E8; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .campaign_notice_inner { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ── STATS STRIP ──────────────────────────────── */
 .stats_strip {
   position: relative;
@@ -1040,6 +1085,21 @@ document.addEventListener('touchmove', function(e) {
 </section>
 
 <div class="blank_section"></div>
+
+<section class="campaign_notice" aria-labelledby="campaign-title">
+  <div class="campaign_notice_inner">
+    <div>
+      <h2 id="campaign-title">L’olio nuovo è pronto</h2>
+      <p>L’extravergine degli olivi centenari che abbiamo recuperato nella campagna di Matera è disponibile in bottiglia da 500 ml (10 €) e in bag-in-box da 3 L (30 €) e 5 L (50 €).</p>
+      <p><strong>Gift Box Natale · Preordini aperti.</strong> Due bottiglie da 500 ml e un cartoncino con la nostra storia. Da 35 a 50 €.</p>
+      <div class="campaign_notice_actions">
+        <a class="campaign_primary" href="https://wa.me/393393792491?text=Ciao%20Prof.%20Linzalone%2C%20vorrei%20informazioni%20per%20prenotare%20la%20Gift%20Box%20Natale%20Oliveti%20Ritrovati." target="_blank" rel="noopener">Prenota la Gift Box</a>
+        <a href="#acquista">Scegli il formato</a>
+      </div>
+    </div>
+    <img src="/images/annuncio-olio-natale-2026.webp" width="864" height="864" alt="Bottiglia Oliveti Ritrovati con bandierina italiana e bag-in-box da 3 e 5 litri." decoding="async">
+  </div>
+</section>
 
 <!-- STATS STRIP -->
 <div class="stats_strip">
