@@ -17,8 +17,8 @@
 - Nessuno
 
 ### ⚠️ Audit 04/12 — da decidere con Emanuele
-- CRITICO: /outreach è pubblico con ~480 contatti di terzi e password nel sorgente (anche nella storia git, commit 116433b)
-- Prezzi sotto i concorrenti storytelling (26–50 €/L): segnala "olio comune"; valutare 12/36/55 €
+- ✅ RISOLTO 04/12: /outreach protetto da login lato server (`middleware.js`, utente `oliveti`, password nel Portachiavi "Oliveti outreach dashboard")
+- Prezzi: Emanuele ha deciso di tenere 10/30/50 € (04/12)
 - Spedizione a costo fisso scritto (oggi "caso per caso") e metodi di pagamento
 - Offerta "Adotta un olivo" (concorrenti: Ager Oliva 59 €, Olivami 32 €)
 - Pagine /privacy e /condizioni (recesso, garanzia), Reg. UE 1169/2011 art. 14
