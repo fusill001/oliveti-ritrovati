@@ -39,7 +39,7 @@ Vendere l'olio extravergine degli olivi centenari recuperati a Matera, direttame
 - Prezzi decisi da Emanuele (04/12/26): bottiglia 500 ml 10 €, bag-in-box 3 L 30 €, 5 L 50 €, Box Natale 35 €, Adozione olivo 49 €/anno (da confermare).
 - Asset con query di versione (`?v=N`) e `/assets` in `must-revalidate`: **a ogni modifica di CSS/JS alzare `?v=` in index.html**. Immagini e font restano in cache 7 giorni.
 - Bottiglia 3D costruita in codice (non GLB) con etichetta vera da `brand/oliveti-ritrovati-etichetta.pdf`.
-- CSP senza CDN esterni (solo Google Fonts): ogni libreria va self-hosted.
+- CSP solo same-origin (niente CDN, niente Google Fonts): ogni libreria e font va self-hosted.
 
 ## Vincoli e Note Importanti
 - Mai inventare recensioni, analisi o premi. Olivarum: "campagna 2022/23", da confermare a chi è andato.
