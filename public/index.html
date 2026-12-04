@@ -1,1884 +1,540 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"/>
-<title>OLIVETI RITROVATI — L'Olio Ritrovato di Matera</title>
-<meta name="description" content="Olio extravergine d'oliva da olivi centenari ritrovati nella campagna materana. Premio OLIVARUM 2023. 500ml · €10. Ordina via WhatsApp."/>
-<meta property="og:title" content="OLIVETI RITROVATI — L'Olio Ritrovato di Matera"/>
-<meta property="og:description" content="Olio extravergine d'oliva da olivi centenari ritrovati nella campagna materana. Premio OLIVARUM 2023."/>
-<meta property="og:image" content="https://oliveti-ritrovati.vercel.app/images/hero-oliveto.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:type" content="website"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
-<link rel="canonical" href="https://oliveti-ritrovati.vercel.app/"/>
-<link rel="stylesheet" href="style.css" type="text/css"/>
-<style>
-@font-face {
-  font-family: 'Salmond';
-  src: url('fonts/salmond-medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oliveti Ritrovati · Olio extravergine dagli olivi centenari di Matera</title>
+<meta name="description" content="Olio extravergine di oliva dagli olivi centenari recuperati nella campagna di Matera. Varietà Tarantina e Ghiannara, raccolta a mano, molitura entro 8 ore. Bottiglia 500 ml 10 €, bag-in-box 3 L 30 €, 5 L 50 €. Ordini su WhatsApp.">
+<link rel="canonical" href="https://oliveti-ritrovati.vercel.app/">
+<meta name="theme-color" content="#1c1b19">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Oliveti Ritrovati">
+<meta property="og:title" content="Oliveti Ritrovati · L'olio ritrovato di Matera">
+<meta property="og:description" content="Extravergine dagli olivi centenari recuperati nella campagna di Matera. Ordini su WhatsApp, consegna in tutta Italia.">
+<meta property="og:url" content="https://oliveti-ritrovati.vercel.app/">
+<meta property="og:image" content="https://oliveti-ritrovati.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/ring-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/salmond-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/bottiglia-720.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":"https://oliveti-ritrovati.vercel.app/#org","name":"Oliveti Ritrovati","url":"https://oliveti-ritrovati.vercel.app/","logo":"https://oliveti-ritrovati.vercel.app/images/ring-mark.svg","email":"olivetiritrovatimatera@gmail.com","telephone":"+39 339 379 2491","address":{"@type":"PostalAddress","addressLocality":"Matera","addressRegion":"MT","addressCountry":"IT"},"founder":{"@type":"Person","name":"Francesco Linzalone","jobTitle":"Agronomo"},"sameAs":["https://www.instagram.com/olivetiritrovati","https://www.facebook.com/profile.php?id=61594858266093"]},
+    {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bottiglia 500 ml","image":"https://oliveti-ritrovati.vercel.app/img/bottiglia-720.webp","description":"Extravergine da olivi centenari della campagna di Matera, varietà Tarantina e Ghiannara. Campagna 2026/27.","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}},
+    {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bag-in-box 3 L","image":"https://oliveti-ritrovati.vercel.app/img/bib-3l-720.webp","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"30.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}},
+    {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bag-in-box 5 L","image":"https://oliveti-ritrovati.vercel.app/img/bib-5l-720.webp","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"50.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}}
+  ]
 }
-@font-face {
-  font-family: 'Salmond';
-  src: url('fonts/salmond-bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GraphikX';
-  src: url('fonts/GraphikX-Medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --nero:    #232323;
-  --oro:     #C4A84A;
-  --tufo:    #9A9590;
-  --bianco:  #d9d9d9;
-  --bianco2: #f0ece4;
-  /* override HT Webflow CSS variables */
-  --brown:       #232323;
-  --primary:     #C4A84A;
-  --dark-brown:  #232323;
-  --darker-brown:#1a1a1a;
-  --light-brown: #9A9590;
-}
-
-/* background_hero è position:fixed e usa --brown — va forzato */
-.background_hero    { background-color: var(--nero) !important; }
-.texture_background { opacity: 0.08 !important; }
-.grain_texture      { opacity: 0.6 !important; }
-
-/* ── BASE ─────────────────────────────────────── */
-body {
-  font-family: 'GraphikX', 'Inter', sans-serif;
-  background: var(--nero);
-  color: var(--bianco);
-}
-.h1, .h2, .h3, .h4, .like_h1, .h2_middle, .footer_txt {
-  font-family: 'Salmond', serif !important;
-  color: var(--bianco) !important;
-}
-.base_txt    { color: var(--bianco) !important; }
-/* Hero subtitle — più leggibile */
-.container_cta .txt_box .base_txt {
-  font-size: 1.1rem !important;
-  line-height: 1.6 !important;
-  opacity: 1 !important;
-}
-@media (max-width: 767px) {
-  .container_cta .txt_box .base_txt { font-size: 1rem !important; }
-}
-.caption_txt { color: var(--tufo)   !important; letter-spacing: .12em; }
-
-/* ── SECTION BACKGROUNDS ──────────────────────── */
-.header             { background: var(--nero) !important; }
-.mobile_menu        { background: var(--nero) !important; }
-.angle_part         { background: var(--nero) !important; }
-.unwrap_part        { background: var(--nero) !important; }
-.inside_sides,
-.inside_sides *[style*="background"],
-.inside_sides .flexbox_insides,
-.inside_sides .left_side,
-.inside_sides .right_side { background: var(--nero) !important; background-color: var(--nero) !important; }
-.discount_newsletter{ background: var(--nero) !important; }
-.footer             { background: var(--nero) !important; background-color: var(--nero) !important; }
-.blank_section      { background: var(--nero) !important; }
-
-/* ── NAV ──────────────────────────────────────── */
-.h-link               { border-color: var(--oro) !important; background: transparent !important; }
-.h-link:hover,
-.h-link.w--current    { background: var(--oro) !important; }
-.h-link .txt_header,
-.h-link div           { color: var(--bianco) !important; }
-.h-link:hover .txt_header,
-.h-link:hover div,
-.h-link.w--current .txt_header,
-.h-link.w--current div { color: var(--nero) !important; }
-.txt_header           { color: var(--bianco) !important; }
-/* pulsante "ordina" nel nav — testo scuro su oro */
-.right_links .h-link[style*="background"] .txt_header { color: var(--nero) !important; }
-.mobile_link div,
-.f-link div           { color: var(--tufo) !important; }
-.s_small_link div     { color: var(--tufo) !important; }
-
-/* Desktop: mostra link, nascondi hamburger */
-@media (min-width: 768px) {
-  .menu_link              { display: none !important; }
-  .left_links,
-  .right_links            { display: flex !important; }
-  .flexbox_header         { display: flex !important; align-items: center !important; }
-  .logo_ht                { flex: 1; display: flex !important; justify-content: center; }
-  .right_links            { margin-left: 0 !important; }
-}
-/* Mobile: nascondi link, mostra hamburger */
-@media (max-width: 767px) {
-  .menu_link              { display: flex !important; }
-  .left_links,
-  .right_links            { display: none !important; }
-}
-/* Mobile menu aperto */
-.mobile_menu.open {
-  display: flex !important;
-  flex-direction: column;
-  transform: none !important;
-}
-
-/* ── BUTTON ───────────────────────────────────── */
-.button .back_color_button { background: var(--oro) !important; }
-.button_txt                { color: var(--nero)   !important; }
-
-/* ── DOTTED LINE ──────────────────────────────── */
-.dotted_line {
-  height: 4px;
-  width: 100%;
-  background-image: repeating-radial-gradient(
-    circle, var(--oro) 0, var(--oro) 2px, transparent 2px, transparent 10px
-  ) !important;
-  background-size: 10px 4px;
-  background-repeat: repeat-x;
-  image-rendering: pixelated;
-}
-
-/* ── TAGS ─────────────────────────────────────── */
-.tag_one, .tag_recipe {
-  background: var(--oro) !important;
-  color: var(--nero)     !important;
-}
-
-/* ── TRADITIONS — gold bg, dark text ─────────── */
-.traditions                  { background: var(--oro) !important; }
-.h2.dark_heading             { color: var(--nero) !important; }
-.base_txt.dark_paragraph,
-.dark_paragraph              { color: var(--nero) !important; }
-.number_txt                  { color: var(--nero) !important; }
-.circle_inside.dark_brown    { background: rgba(35,35,35,.15) !important; }
-
-/* ── BOTTLE / JAR — valori esatti da Hungry Tiger ─ */
-.jar_motion {
-  pointer-events: none;
-  z-index: 50 !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  display: flex !important;
-  position: fixed !important;
-  inset: 0% !important;
-  overflow: hidden !important;
-}
-/* Desktop */
-.box_motion {
-  width: 38em;
-  height: 41em;
-  margin: 0;
-}
-.j_p {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  transform: scale(1.5);
-}
-.j_p canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  filter: drop-shadow(0 0 80px rgba(196,168,74,.4));
-}
-/* Mobile — box copre metà viewport, centrato verticalmente */
-@media (max-width: 767px) {
-  /* Bottiglia mobile — dimensioni reali per canvas + posizione centrata */
-  .box_motion {
-    width: 88vw;
-    height: 70vh;
-    margin: 0 auto;
-    transform: none;
-  }
-  .j_p { transform: none; }
-
-  /* Menu button — pill alto 3rem, serve spazio sotto nel flexbox */
-  .flexbox_header { padding-bottom: 0.5rem !important; align-items: flex-end !important; }
-  .header { z-index: 200 !important; }
-  .menu_link { margin-bottom: 0 !important; }
-
-  /* Stats strip */
-  .stat_item { padding: 0.4rem 1.2rem; }
-  .stats_strip { gap: 0; padding: 1rem; }
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ── HERO ─────────────────────────────────────── */
-.wrapper_hero { position: relative; z-index: 10; }
-.hero_section { background: transparent !important; z-index: auto !important; }
-
-/* ── SCONTORNATE ──────────────────────────────── */
-.image_box.sides .image {
-  clip-path: polygon(4% 2%, 96% 0%, 100% 97%, 2% 100%);
-  transition: clip-path .5s ease;
-}
-.image_box.sides:hover .image {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-}
-.item_tradition .image_box .image {
-  clip-path: polygon(2% 3%, 98% 0%, 97% 97%, 0% 100%);
-}
-
-/* ── FULLSIZE VIDEO ───────────────────────────── */
-.fullsize .overlay_image {
-  background: linear-gradient(
-    to bottom, rgba(35,35,35,.3) 0%, rgba(35,35,35,.65) 100%
-  ) !important;
-}
-
-/* ── WA FIXED ─────────────────────────────────── */
-.wa_fixed {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 999;
-}
-.wa_fixed a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  background: #25D366;
-  box-shadow: 0 4px 16px rgba(37,211,102,.4);
-  transition: transform .2s;
-}
-.wa_fixed a:hover { transform: scale(1.1); }
-.wa_fixed svg { width: 28px; height: 28px; fill: #fff; }
-
-/* Annuncio vendita e preordini di Natale */
-.campaign_notice {
-  position: relative;
-  z-index: 20;
-  padding: clamp(1.5rem, 5vw, 5rem) 1.25rem;
-  background: #1A2E1A;
-  color: #F5F0E8;
-}
-.campaign_notice_inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  max-width: 68rem;
-  margin: 0 auto;
-}
-.campaign_notice h2 {
-  margin: 0 0 1rem;
-  color: inherit;
-  font: 700 clamp(2.1rem, 5vw, 3.5rem)/1.1 'Salmond', serif;
-  text-transform: none;
-}
-.campaign_notice p {
-  margin: 0 0 1rem;
-  font: 500 1rem/1.6 'GraphikX', sans-serif;
-}
-.campaign_notice p strong { color: #C4A84A; }
-.campaign_notice img { display: block; width: 100%; height: auto; }
-.campaign_notice_actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.campaign_notice_actions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: .65rem 1rem;
-  border: 1px solid #C4A84A;
-  color: #F5F0E8;
-  font: 500 .9rem/1.4 'GraphikX', sans-serif;
-  text-decoration: none;
-}
-.campaign_notice_actions .campaign_primary { background: #C4A84A; color: #1A2E1A; }
-.campaign_notice_actions a:focus-visible { outline: 2px solid #F5F0E8; outline-offset: 3px; }
-@media (max-width: 700px) {
-  .campaign_notice_inner { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* ── STATS STRIP ──────────────────────────────── */
-.stats_strip {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  padding: 1.25rem 2rem;
-  border-top: 1px solid rgba(196,168,74,.2);
-  border-bottom: 1px solid rgba(196,168,74,.2);
-  flex-wrap: wrap;
-  background: rgba(196,168,74,.04);
-}
-.stat_item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.5rem 2.5rem;
-  border-right: 1px solid rgba(196,168,74,.2);
-}
-.stat_item:last-child { border-right: none; }
-.stat_num {
-  font-family: 'Salmond', serif;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 700;
-  color: var(--oro);
-  line-height: 1;
-}
-.stat_label {
-  font-family: 'GraphikX', sans-serif;
-  font-size: 0.62rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--tufo);
-  margin-top: 0.25rem;
-}
-
-/* ── PILLARS ──────────────────────────────────── */
-.pillars_grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  margin-top: 3rem;
-  border: 1px solid rgba(196,168,74,.15);
-}
-.pillar_card {
-  padding: 2rem 1.5rem;
-  border-right: 1px solid rgba(196,168,74,.15);
-  background: rgba(196,168,74,.03);
-}
-.pillar_card:last-child { border-right: none; }
-.pillar_icon {
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
-}
-.pillar_name {
-  font-family: 'Salmond', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--oro);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  margin-bottom: .5rem;
-}
-.pillar_desc {
-  font-size: .8rem;
-  color: var(--tufo);
-  line-height: 1.6;
-}
-
-/* ── PULLQUOTE ────────────────────────────────── */
-.pullquote_section {
-  position: relative;
-  z-index: 20;
-  padding: 5rem 2rem;
-  text-align: center;
-  background: var(--nero);
-  border-top: 1px solid rgba(196,168,74,.12);
-  border-bottom: 1px solid rgba(196,168,74,.12);
-  overflow: hidden;
-}
-.pullquote_section::before {
-  content: '\201C';
-  position: absolute;
-  top: -0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'Salmond', serif;
-  font-size: 14rem;
-  color: rgba(196,168,74,.06);
-  line-height: 1;
-  pointer-events: none;
-}
-.pullquote_text {
-  font-family: 'Salmond', serif;
-  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-  font-weight: 500;
-  color: var(--bianco);
-  line-height: 1.45;
-  max-width: 820px;
-  margin: 0 auto 1.5rem;
-  font-style: italic;
-}
-.pullquote_cite {
-  font-size: .75rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--oro);
-}
-
-/* ── RING WATERMARK ───────────────────────────── */
-.ring_watermark {
-  position: absolute;
-  opacity: 0.04;
-  pointer-events: none;
-  right: -5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(40vw, 400px);
-}
-
-/* ── PRICING BOX (legacy, kept for compat) ──── */
-.pricing_box {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .5rem;
-  margin: 1.5rem 0 2rem;
-  padding: 1rem 2rem;
-  border: 1px solid rgba(196,168,74,.3);
-  background: rgba(196,168,74,.06);
-}
-.price_main {
-  font-family: 'Salmond', serif;
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: var(--oro);
-  line-height: 1;
-}
-.price_detail {
-  font-size: .8rem;
-  color: var(--tufo);
-}
-
-/* ── SHOP ─────────────────────────────────────── */
-.shop_section {
-  background: var(--nero);
-  border-top: 1px solid rgba(196,168,74,.15);
-  padding: 5rem 2rem 7rem;
-}
-.shop_inner {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.shop_header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 3rem;
-}
-.shop_title {
-  font-family: 'Salmond', serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  color: var(--bianco);
-  text-transform: uppercase;
-  line-height: 1.05;
-  margin: .25rem 0 .5rem;
-}
-.shop_subtitle {
-  font-size: .9rem;
-  color: var(--tufo);
-  line-height: 1.6;
-  max-width: 420px;
-}
-.shop_grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-.prod_card {
-  background: rgba(196,168,74,.04);
-  border: 1px solid rgba(196,168,74,.15);
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color .2s;
-}
-.prod_card:hover { border-color: rgba(196,168,74,.4); }
-.prod_img_wrap {
-  background: rgba(196,168,74,.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2.5rem 1.5rem;
-  position: relative;
-  min-height: 220px;
-}
-.prod_img {
-  max-height: 180px;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 24px rgba(196,168,74,.2));
-}
-.prod_img_placeholder {
-  width: 80px;
-  height: 80px;
-  border: 2px solid rgba(196,168,74,.3);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-}
-.prod_badge {
-  position: absolute;
-  top: .75rem;
-  right: .75rem;
-  font-size: .6rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  background: var(--oro);
-  color: var(--nero);
-  padding: .25rem .6rem;
-  border-radius: 100em;
-  font-weight: 700;
-}
-.prod_body {
-  padding: 1.5rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.prod_name {
-  font-family: 'Salmond', serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--bianco);
-  line-height: 1.2;
-}
-.prod_format {
-  font-size: .7rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--oro);
-  margin-top: .15rem;
-}
-.prod_desc {
-  font-size: .82rem;
-  color: var(--tufo);
-  line-height: 1.6;
-  flex: 1;
-}
-.prod_footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: auto;
-  padding-top: .75rem;
-  border-top: 1px solid rgba(196,168,74,.12);
-}
-.prod_price {
-  font-family: 'Salmond', serif;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--oro);
-  line-height: 1;
-}
-.prod_price span {
-  font-size: .75rem;
-  font-family: 'GraphikX', sans-serif;
-  color: var(--tufo);
-  margin-left: .25rem;
-  font-weight: 400;
-}
-.qty_control {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  border: 1px solid rgba(196,168,74,.25);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.qty_btn {
-  background: transparent;
-  border: none;
-  color: var(--bianco);
-  width: 38px;
-  height: 38px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background .15s;
-  flex-shrink: 0;
-}
-.qty_btn:hover { background: rgba(196,168,74,.12); }
-.qty_btn:disabled { opacity: .3; cursor: default; }
-.qty_val {
-  font-family: 'GraphikX', sans-serif;
-  font-size: .95rem;
-  font-weight: 600;
-  color: var(--bianco);
-  min-width: 32px;
-  text-align: center;
-  padding: 0 4px;
-  user-select: none;
-}
-
-/* ── CART BAR ─────────────────────────────────── */
-.cart_bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 500;
-  background: var(--nero);
-  border-top: 1px solid rgba(196,168,74,.3);
-  padding: .9rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  transform: translateY(100%);
-  transition: transform .25s cubic-bezier(.4,0,.2,1);
-}
-.cart_bar.visible { transform: translateY(0); }
-.cart_summary {
-  display: flex;
-  flex-direction: column;
-  gap: .15rem;
-}
-.cart_items_txt {
-  font-size: .75rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--tufo);
-}
-.cart_total {
-  font-family: 'Salmond', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--oro);
-  line-height: 1;
-}
-.cart_wa_btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #25D366;
-  color: #fff;
-  font-family: 'GraphikX', sans-serif;
-  font-size: .9rem;
-  font-weight: 700;
-  padding: .85rem 1.75rem;
-  border-radius: 100em;
-  text-decoration: none;
-  transition: background .15s, transform .15s;
-  white-space: nowrap;
-  min-height: 52px;
-}
-.cart_wa_btn:hover { background: #1db954; transform: scale(1.02); }
-.cart_wa_btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-/* Mobile shop */
-@media (max-width: 767px) {
-  .shop_grid { grid-template-columns: 1fr; }
-  .shop_section { padding: 3.5rem 1.25rem 7rem; }
-  .shop_header { margin-bottom: 2rem; }
-  .cart_bar { padding: .85rem 1.25rem; }
-  .cart_wa_btn { padding: .85rem 1.25rem; font-size: .82rem; }
-}
-@media (min-width: 768px) and (max-width: 1024px) {
-  .shop_grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* ── SECTION LABEL ────────────────────────────── */
-.section_eyebrow {
-  font-size: .65rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--oro);
-  margin-bottom: .75rem;
-  display: block;
-}
-
-/* ── MISC ─────────────────────────────────────── */
-::-webkit-scrollbar       { width: 0px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: transparent; }
-[text-split] { opacity: 0; }
-::selection   { background: var(--oro); color: var(--nero); }
-@media (max-width: 640px) {
-  .pillars_grid { grid-template-columns: 1fr; }
-  .stat_item    { border-right: none; border-bottom: 1px solid rgba(196,168,74,.15); padding: .75rem 1rem; }
-  .pullquote_section::before { font-size: 8rem; }
-}
-
-/* ── MOBILE MENU — close button ─────────────────── */
-.mobile_menu_header {
-  display: none;
-}
-@media (max-width: 767px) {
-  .mobile_menu_header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.25rem 1.5rem 0;
-    margin-bottom: 1rem;
-  }
-  .mobile_menu_logo {
-    font-family: 'Salmond', serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--bianco);
-  }
-  .mobile_close_btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(196,168,74,.1);
-    border: 1px solid rgba(196,168,74,.25);
-    color: var(--bianco);
-    font-family: 'GraphikX', sans-serif;
-    font-size: 11px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    padding: .5rem .9rem;
-    border-radius: 100em;
-    cursor: pointer;
-    min-height: 44px;
-  }
-  .mobile_close_btn:active { background: rgba(196,168,74,.2); }
-}
-
-/* ── CONTATTI SECTION ───────────────────────────── */
-.contatti_section {
-  background: var(--nero);
-  border-top: 1px solid rgba(196,168,74,.15);
-  padding: 5rem 2rem;
-}
-.contatti_inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 4rem;
-  align-items: center;
-}
-.contatti_title {
-  font-family: 'Salmond', serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  color: var(--bianco);
-  text-transform: uppercase;
-  line-height: 1.05;
-  margin: .5rem 0 1rem;
-}
-.contatti_sub {
-  font-size: 1rem;
-  color: var(--tufo);
-  line-height: 1.7;
-  max-width: 420px;
-  margin-bottom: 2rem;
-}
-.contatti_links {
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-}
-.contatti_btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: 'GraphikX', sans-serif;
-  font-size: .9rem;
-  font-weight: 600;
-  padding: .9rem 1.5rem;
-  border-radius: 8px;
-  min-height: 52px;
-  transition: background .15s, opacity .15s;
-}
-.contatti_btn--primary {
-  background: var(--oro);
-  color: var(--nero);
-}
-.contatti_btn--primary:hover { background: #d4b85a; }
-.contatti_btn--secondary {
-  background: transparent;
-  color: var(--bianco);
-  border: 1px solid rgba(196,168,74,.25);
-}
-.contatti_btn--secondary:hover { border-color: var(--oro); background: rgba(196,168,74,.05); }
-.contatti_social {
-  display: flex;
-  gap: .75rem;
-  flex-wrap: wrap;
-  margin-top: .25rem;
-}
-.contatti_social_link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  font-size: .8rem;
-  color: var(--tufo);
-  border: 1px solid rgba(196,168,74,.15);
-  padding: .5rem 1rem;
-  border-radius: 100em;
-  min-height: 44px;
-  transition: color .15s, border-color .15s;
-}
-.contatti_social_link:hover { color: var(--bianco); border-color: rgba(196,168,74,.4); }
-.contatti_right { position: relative; }
-.contatti_img {
-  width: 100%;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-  clip-path: polygon(3% 0%, 97% 2%, 100% 98%, 0% 100%);
-}
-.contatti_img_caption {
-  font-size: .7rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--tufo);
-  text-align: center;
-  margin-top: .75rem;
-}
-
-/* ── MOBILE OTTIMIZZAZIONE GLOBALE ──────────────── */
-@media (max-width: 767px) {
-  /* Wrapper padding */
-  .wrapper,
-  .wrapper_base,
-  .wrapper_footer,
-  .wrapper_discount { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-
-  /* Sezioni padding */
-  .angle_part,
-  .unwrap_part,
-  .inside_sides { padding-top: 3rem !important; padding-bottom: 3rem !important; }
-
-  /* Stats strip — 2x2 grid su mobile */
-  .stats_strip {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 !important;
-  }
-  .stat_item {
-    border-right: none !important;
-    border-bottom: 1px solid rgba(196,168,74,.12) !important;
-    padding: 1.25rem 1rem !important;
-    border-right: 1px solid rgba(196,168,74,.12) !important;
-  }
-  .stat_item:nth-child(2n) { border-right: none !important; }
-  .stat_item:nth-last-child(-n+2) { border-bottom: none !important; }
-
-  /* Prezzi */
-  .pricing_box {
-    display: flex !important;
-    width: 100% !important;
-    box-sizing: border-box;
-  }
-
-  /* Acquista CTA */
-  .right_cta .button { width: 100%; }
-  .button .back_color_button { border-radius: 8px !important; }
-
-  /* Traditions grid scroll orizzontale */
-  .flex_traditions {
-    display: flex !important;
-    overflow-x: auto;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-  .flex_traditions::-webkit-scrollbar { display: none; }
-  .item_tradition {
-    flex: 0 0 72vw;
-    scroll-snap-align: start;
-  }
-
-  /* inside_sides — stack colonne */
-  .flexbox_insides {
-    flex-direction: column !important;
-    gap: 2rem;
-  }
-  .left_side, .right_side {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-  .right_side .image_box { min-height: 260px; }
-  .right_side .image { height: 260px !important; object-fit: cover !important; }
-
-  /* Pullquote */
-  .pullquote_section { padding: 3.5rem 1.25rem; }
-  .pullquote_text { font-size: 1.3rem; }
-
-  /* Footer */
-  .footer_menu {
-    flex-direction: column !important;
-    gap: 1.5rem !important;
-  }
-  .last_links { flex-direction: column !important; gap: .5rem !important; }
-
-  /* Contatti section */
-  .contatti_inner {
-    grid-template-columns: 1fr !important;
-    gap: 2.5rem;
-  }
-  .contatti_right { display: none; }
-  .contatti_section { padding: 3.5rem 1.25rem; }
-  .contatti_sub { max-width: 100%; }
-
-  /* Fullsize CTA */
-  .h2_box_cta { padding: 1.5rem !important; }
-  .content_cta { padding: 1.5rem !important; }
-  .spec_buy { width: 100%; margin-top: 1.5rem !important; }
-
-  /* WA button sopra fold — non sovrapposto al bottone nav */
-  .wa_fixed { bottom: 1.25rem; right: 1.25rem; }
-}
-</style>
-</head>
-
-<body>
-<script>
-// Blocca pinch-zoom su iOS (ignora user-scalable=no)
-document.addEventListener('touchmove', function(e) {
-  if (e.touches.length > 1) e.preventDefault();
-}, { passive: false });
 </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+</svg>
+<a class="skip" href="#main">Vai al contenuto</a>
 
-<header class="header">
-  <div class="wrapper_header">
-    <div class="flexbox_header">
-      <a href="#" class="menu_link w-inline-block" id="menu_toggle" aria-label="Apri menu">
-        <div class="hamburger_menu" id="hamburger_icon">
-          <div class="line first"></div>
-          <div class="line second"></div>
-        </div>
-        <div id="menu_label_open" class="menu_txt open">menu</div>
-        <div id="menu_label_close" class="menu_txt close" style="display:none;">close</div>
-      </a>
-      <div class="left_links">
-        <a href="#" aria-current="page" class="h-link w-inline-block w--current"><div class="txt_header">olio</div></a>
-        <a href="#tradition" class="h-link w-inline-block"><div class="txt_header">storia</div></a>
-        <a href="#acquista" class="h-link w-inline-block"><div class="txt_header">acquista</div></a>
-      </div>
-      <div class="logo_ht">
-        <a aria-label="OLIVETI RITROVATI Home" href="#" class="logo_hungry_tiger w-inline-block w--current">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/ring-mark.svg" loading="eager" alt="" aria-hidden="true" style="height:46px;width:46px;"/>
-            <div style="line-height:1.05;">
-              <div class="h2" style="font-size:13px;font-weight:700;letter-spacing:2.5px;color:#d9d9d9 !important;text-transform:uppercase;margin:0;padding:0;">Oliveti</div>
-              <div class="h2" style="font-size:13px;font-weight:700;letter-spacing:2.5px;color:#d9d9d9 !important;text-transform:uppercase;margin:0;padding:0;">Ritrovati</div>
-              <div style="font-family:'Salmond','Georgia',serif;font-size:6.5px;font-weight:500;letter-spacing:3px;color:#C4A84A;margin-top:3px;text-transform:uppercase;">Matera · Basilicata</div>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="right_links">
-        <a href="#newsletter" class="h-link w-inline-block"><div class="txt_header">contatti</div></a>
-        <a href="https://wa.me/393393792491" target="_blank" rel="noopener" class="h-link w-inline-block" style="background:var(--oro);border-color:var(--oro);"><div class="txt_header" style="color:var(--nero);">ordina</div></a>
-      </div>
-    </div>
-    <div class="dotted_line"></div>
+<p class="topbar">Olio nuovo della campagna 2026/27 · Consegna in tutta Italia · <a href="#shop">Ordina su WhatsApp</a></p>
+
+<header class="header" id="top">
+  <div class="wrap header__in">
+    <a class="logo" href="#top">
+      <img src="/images/ring-mark.svg" alt="" width="40" height="40">
+      <span class="logo__name">Oliveti Ritrovati<small>Matera · Basilicata</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a href="#shop">Shop</a>
+      <a href="#storia">Storia</a>
+      <a href="#olio">L'olio</a>
+      <a href="#regali">Regali</a>
+      <a href="#ristoranti">Ristoranti</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <a class="btn btn--gold header__cta" href="#shop">Ordina</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Apri il menu"><span></span></button>
   </div>
 </header>
 
-<div class="mobile_menu" id="mobile_menu">
-  <div class="wrapper_menu">
-    <div class="mobile_menu_header">
-      <span class="mobile_menu_logo">Oliveti Ritrovati</span>
-      <button class="mobile_close_btn" id="mobile_close_btn" aria-label="Chiudi menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="3" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="3" x2="3" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span>chiudi</span>
-      </button>
-    </div>
-    <div class="menu_list">
-      <a href="#" aria-current="page" class="mobile_link w-inline-block w--current"><div>home</div></a>
-      <a href="#tradition" class="mobile_link w-inline-block"><div>storia</div></a>
-      <a href="#acquista" class="mobile_link w-inline-block"><div>acquista</div></a>
-    </div>
-    <div class="bottom_links">
-      <div class="dotted_line"></div>
-      <div class="bottom_links_menu">
-        <a href="#acquista" class="small_menu_link w-inline-block"><div>come ordinare</div></a>
-        <a href="#newsletter" class="small_menu_link w-inline-block"><div>contatti</div></a>
-      </div>
-      <div class="location_email_ig">
-        <div class="email_loc">
-          <a href="#" class="s_small_link w-inline-block"><div>matera, basilicata, IT</div></a>
-          <a href="mailto:olivetiritrovatimatera@gmail.com" class="s_small_link w-inline-block"><div>olivetiritrovatimatera@gmail.com</div></a>
-        </div>
-        <div class="ig_mobile_menu" style="display:flex;gap:12px;align-items:center;">
-          <a href="https://www.instagram.com/olivetiritrovati" target="_blank" rel="noopener" class="instagram_link w-inline-block" aria-label="Instagram Oliveti Ritrovati">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61594858266093" target="_blank" rel="noopener" class="instagram_link w-inline-block" aria-label="Facebook Oliveti Ritrovati">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Menu mobile">
+    <a href="#shop">Shop</a>
+    <a href="#storia">Storia</a>
+    <a href="#olio">L'olio</a>
+    <a href="#regali">Regali</a>
+    <a href="#ristoranti">Ristoranti</a>
+    <a href="#visite">Visite</a>
+    <a href="#faq">Domande</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <a class="btn btn--wa" href="https://wa.me/393393792491" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Scrivici su WhatsApp</a>
+  <p class="muted">+39 339 379 2491 · olivetiritrovatimatera@gmail.com</p>
 </div>
 
-<div class="wa_fixed">
-  <a href="https://wa.me/393393792491" target="_blank" rel="noopener" aria-label="Ordina via WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-  </a>
-</div>
+<main id="main">
 
-<section class="hero_part">
-  <div class="jar_motion">
-    <div class="box_motion">
-      <div class="j_p" style="position:relative;">
-        <div id="bottle-loader" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-          <div style="width:32px;height:32px;border:2px solid rgba(196,168,74,.25);border-top-color:#C4A84A;border-radius:50%;animation:spin .8s linear infinite;"></div>
-        </div>
-        <canvas id="bottle3d" aria-label="Bottiglia Oliveti Ritrovati — Olio Extravergine di Oliva Matera" style="width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;"></canvas>
-      </div>
-    </div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__glow"></div>
+  <div class="wrap">
+    <p class="hero__eyebrow"><span class="eyebrow">Olio extravergine di oliva · Matera</span></p>
+    <h1 class="display hero__title" id="hero-title"><span>L’olio</span><span class="t2">ritrovato</span></h1>
   </div>
-  <div class="hero_section">
-    <div class="wrapper_hero">
-      <div class="middle_al">
-        <div class="caption_hero">
-          <div class="caption_txt">OLIO EXTRAVERGINE DI OLIVA</div>
-        </div>
-        <div class="h1_hero">
-          <h1 class="h1">l'olio<br/>ritrovato</h1>
-        </div>
-        <div class="dotted_line"></div>
-        <div class="additional_headline">
-          <div class="like_h1">di matera</div>
-        </div>
-      </div>
-      <div class="bottom_part">
-        <div class="container_cta">
-          <div class="txt_box">
-            <div class="base_txt">Dai secoli di silenzio degli oliveti materani, un olio che racconta radici, pietra e luce del Sud.</div>
-          </div>
-          <a href="https://wa.me/393393792491" target="_blank" rel="noopener" class="button w-inline-block">
-            <div class="button_txt">ordina ora</div>
-            <div class="back_color_button"></div>
-          </a>
-        </div>
+  <div class="hero__stage">
+    <img class="hero__rings" src="/images/ring-mark.svg" alt="" width="560" height="560">
+    <img class="hero__bottle" src="/img/bottiglia-720.webp" width="182" height="675" alt="Bottiglia da 500 ml di olio extravergine Oliveti Ritrovati" fetchpriority="high">
+  </div>
+  <div class="wrap hero__foot">
+    <div class="hero__copy">
+      <p class="lead">Nella campagna di Matera migliaia di olivi centenari erano stati abbandonati. Li abbiamo ritrovati uno a uno e riportati a dare frutto. Questo è il loro olio.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--gold" href="#shop">Scegli il formato</a>
+        <a class="btn btn--line" href="#regali">Box regalo di Natale</a>
       </div>
     </div>
-    <div class="background_hero">
-      <div class="grain_texture"></div>
-      <div class="texture_background" style="background-image:url('images/texture_hero.avif');"></div>
-      <div class="w-embed"><style>
-.grain_texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle, rgba(0,0,0,.04) 1px, transparent 1px);
-  background-size: 2px 2px;
-  opacity: .2;
-  z-index: 10;
-}
-      </style></div>
-    </div>
+    <ul class="hero__facts">
+      <li><strong class="num">10 €</strong>bottiglia da 500 ml</li>
+      <li><strong class="num">10 €/L</strong>bag-in-box da 3 e 5 litri</li>
+      <li><strong>26/27</strong>olio nuovo, raccolta d'autunno</li>
+    </ul>
   </div>
 </section>
 
-<div class="blank_section"></div>
-
-<section class="campaign_notice" aria-labelledby="campaign-title">
-  <div class="campaign_notice_inner">
-    <div>
-      <h2 id="campaign-title">L’olio nuovo è pronto</h2>
-      <p>L’extravergine degli olivi centenari che abbiamo recuperato nella campagna di Matera è disponibile in bottiglia da 500 ml (10 €) e in bag-in-box da 3 L (30 €) e 5 L (50 €).</p>
-      <p><strong>Gift Box Natale · Preordini aperti.</strong> Due bottiglie da 500 ml e un cartoncino con la nostra storia. Da 35 a 50 €.</p>
-      <div class="campaign_notice_actions">
-        <a class="campaign_primary" href="https://wa.me/393393792491?text=Ciao%20Prof.%20Linzalone%2C%20vorrei%20informazioni%20per%20prenotare%20la%20Gift%20Box%20Natale%20Oliveti%20Ritrovati." target="_blank" rel="noopener">Prenota la Gift Box</a>
-        <a href="#acquista">Scegli il formato</a>
-      </div>
-    </div>
-    <img src="/images/annuncio-olio-natale-2026.webp" width="864" height="864" alt="Bottiglia Oliveti Ritrovati con bandierina italiana e bag-in-box da 3 e 5 litri." decoding="async">
-  </div>
-</section>
-
-<!-- STATS STRIP -->
-<div class="stats_strip">
-  <div class="stat_item">
-    <span class="stat_num">~3000</span>
-    <span class="stat_label">Olivi centenari salvati</span>
-  </div>
-  <div class="stat_item">
-    <span class="stat_num">1959</span>
-    <span class="stat_label">Anno del frantoio di famiglia</span>
-  </div>
-  <div class="stat_item">
-    <span class="stat_num">8h</span>
-    <span class="stat_label">Dalla raccolta alla molitura</span>
-  </div>
-  <div class="stat_item">
-    <span class="stat_num">€10</span>
-    <span class="stat_label">500ml · Produzione limitata</span>
-  </div>
+<div class="proof">
+  <ul class="wrap">
+    <li><strong class="num">~3000</strong><span>olivi centenari recuperati</span></li>
+    <li><strong class="num">1959</strong><span>il frantoio di famiglia nei Sassi</span></li>
+    <li><strong class="num">8 ore</strong><span>dalla raccolta alla molitura</span></li>
+    <li><strong class="num">2023</strong><span>olio lucano d'eccellenza · Olivarum</span></li>
+  </ul>
 </div>
 
-<div class="angle_part">
-  <div class="wrapper" style="position:relative;overflow:hidden;">
-    <img src="images/ring-mark.svg" class="ring_watermark" aria-hidden="true" style="filter:invert(1);"/>
-    <span class="section_eyebrow">Il progetto</span>
-    <div class="h2_box">
-      <h2 text-split="" scrub-each-word="" class="h2">~3000 olivi<br/>ritrovati</h2>
-    </div>
-    <div class="special_mg">
-      <div class="section_paragraph">
-        <div class="base_txt">Nella campagna materana dormivano migliaia di olivi centenari abbandonati. Il Prof. Francesco Linzalone li ha individuati uno a uno, stipulato comodati d'uso con i proprietari, e li ha riportati a produrre — senza fertilizzanti chimici, senza fitofarmaci, rispettando i loro tempi.</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<div class="unwrap_part">
-  <div class="w-embed"><style>
-.text-textured {
-  background-image: url('images/texture_headline.avif');
-  background-size: cover;
-  background-position: center;
-  color: rgba(196,168,74,.2);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-  </style></div>
-  <div class="wrapper">
-    <div class="middle_h">
-      <h2 scrub-each-word="" text-split="" class="h2_middle text-textured">Apri la Bottiglia</h2>
-    </div>
-    <div class="small_txt">
-      <div class="base_txt middle_txt">Fruttato medio-intenso al naso, con sentori erbacei e note di mandorla verde. In bocca: piccante persistente, amaro equilibrato, lungo finale. Varietà Tarantina e Ghiannara — raccolta a mano, molitura entro 8 ore. Nessun additivo. Nessun compromesso.</div>
-    </div>
-  </div>
-</div>
-
-<div id="acquista" class="shop_section">
-  <div class="shop_inner">
-    <div class="shop_header">
+<section class="section" id="shop" aria-labelledby="shop-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
       <div>
-        <span class="section_eyebrow">Ordina ora</span>
-        <h2 class="shop_title">Produzione<br/>limitata 2026</h2>
-        <p class="shop_subtitle">Quantità limitata ogni anno. Olivi centenari, raccolta a mano, molitura entro 8 ore. Ordini direttamente via WhatsApp — risposta in poche ore.</p>
+        <span class="eyebrow">Shop</span>
+        <h2 class="display h2" id="shop-title" data-reveal>Scegli<br>il formato</h2>
       </div>
-      <div style="font-size:.75rem;color:var(--tufo);text-align:right;line-height:1.7;flex-shrink:0;">
-        Consegna in Italia disponibile<br/>
-        Ritiro a Matera (Sassi, Via Casalnuovo)<br/>
-        <span style="color:var(--oro);">Premio OLIVARUM 2023</span>
-      </div>
+      <p class="lead muted" data-reveal>Lo stesso olio in tre formati. Aggiungi quello che ti serve: alla fine si apre WhatsApp con l'ordine già scritto e ti rispondiamo noi.</p>
     </div>
 
-    <div class="shop_grid">
-
-      <!-- Prodotto 1: Bottiglia 500ml -->
-      <div class="prod_card">
-        <div class="prod_img_wrap">
-          <span class="prod_badge">Bestseller</span>
-          <img src="images/bottiglia.png" alt="Bottiglia olio extravergine Oliveti Ritrovati 500ml" class="prod_img" loading="lazy"/>
+    <div class="products">
+      <article class="product" data-reveal>
+        <div class="product__media">
+          <span class="product__tag">Per la tavola</span>
+          <img src="/img/bottiglia-720.webp" width="182" height="675" alt="Bottiglia in vetro scuro da 500 ml" loading="lazy">
         </div>
-        <div class="prod_body">
+        <div class="product__body">
           <div>
-            <div class="prod_name">Olio Extravergine</div>
-            <div class="prod_format">Bottiglia in vetro scuro · 500 ml</div>
+            <h3 class="h3">Bottiglia</h3>
+            <p class="product__fmt">Vetro scuro · 500 ml</p>
           </div>
-          <p class="prod_desc">Blend di varietà Tarantina e Ghiannara da olivi centenari materani. Raccolta 2026, molitura entro 8 ore. Zero fertilizzanti chimici.</p>
-          <div class="prod_footer">
-            <div class="prod_price">€10 <span>/ bott.</span></div>
-            <div class="qty_control" data-product="0">
-              <button class="qty_btn" data-action="dec" aria-label="Diminuisci quantità" disabled>−</button>
-              <span class="qty_val">0</span>
-              <button class="qty_btn" data-action="inc" aria-label="Aumenta quantità">+</button>
+          <p>Da tenere in tavola e usare a crudo, sul pane, sui legumi, sulle verdure. È anche il formato da regalare.</p>
+          <div class="product__foot">
+            <p class="price"><strong class="num">10 €</strong><small>20 € al litro</small></p>
+            <div class="qty" data-product="bott500" data-name="Bottiglia 500 ml" data-price="10">
+              <button type="button" data-step="-1" aria-label="Togli una bottiglia da 500 ml" disabled>−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" data-step="1" aria-label="Aggiungi una bottiglia da 500 ml">+</button>
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Prodotto 2: Bag in Box 3L -->
-      <div class="prod_card">
-        <div class="prod_img_wrap">
-          <span class="prod_badge">Famiglia</span>
-          <img src="images/bib-3l.png" alt="Bag in Box 3L olio extravergine Oliveti Ritrovati" class="prod_img" loading="lazy"/>
+      <article class="product" data-reveal>
+        <div class="product__media">
+          <span class="product__tag">Per la cucina</span>
+          <img src="/img/bib-3l-360.webp" srcset="/img/bib-3l-360.webp 360w, /img/bib-3l-720.webp 720w" sizes="(min-width:1080px) 380px, 90vw" width="360" height="368" alt="Confezione bag-in-box da 3 litri" loading="lazy">
         </div>
-        <div class="prod_body">
+        <div class="product__body">
           <div>
-            <div class="prod_name">Bag in Box</div>
-            <div class="prod_format">Formato famiglia · 3 litri</div>
+            <h3 class="h3">Bag-in-box</h3>
+            <p class="product__fmt">Con rubinetto · 3 litri</p>
           </div>
-          <p class="prod_desc">Ideale per l'uso quotidiano in cucina. Il bag in box preserva la qualità dell'olio nel tempo, protetto dall'ossidazione dopo ogni utilizzo.</p>
-          <div class="prod_footer">
-            <div class="prod_price">€30 <span>/ box</span></div>
-            <div class="qty_control" data-product="1">
-              <button class="qty_btn" data-action="dec" aria-label="Diminuisci quantità" disabled>−</button>
-              <span class="qty_val">0</span>
-              <button class="qty_btn" data-action="inc" aria-label="Aumenta quantità">+</button>
+          <p>Per chi cucina tutti i giorni. La sacca interna si svuota senza far entrare aria, così l'olio resta protetto fino all'ultima goccia.</p>
+          <div class="product__foot">
+            <p class="price"><strong class="num">30 €</strong><small>10 € al litro</small></p>
+            <div class="qty" data-product="bib3" data-name="Bag-in-box 3 L" data-price="30">
+              <button type="button" data-step="-1" aria-label="Togli un bag-in-box da 3 litri" disabled>−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" data-step="1" aria-label="Aggiungi un bag-in-box da 3 litri">+</button>
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Prodotto 3: Bag in Box 5L -->
-      <div class="prod_card">
-        <div class="prod_img_wrap">
-          <span class="prod_badge">Risparmio</span>
-          <img src="images/bib-5l.png" alt="Bag in Box 5L olio extravergine Oliveti Ritrovati" class="prod_img" loading="lazy"/>
+      <article class="product" data-reveal>
+        <div class="product__media">
+          <span class="product__tag">Per la scorta</span>
+          <img src="/img/bib-5l-360.webp" srcset="/img/bib-5l-360.webp 360w, /img/bib-5l-720.webp 720w" sizes="(min-width:1080px) 380px, 90vw" width="360" height="387" alt="Confezione bag-in-box da 5 litri" loading="lazy">
         </div>
-        <div class="prod_body">
+        <div class="product__body">
           <div>
-            <div class="prod_name">Bag in Box</div>
-            <div class="prod_format">Formato grande · 5 litri</div>
+            <h3 class="h3">Bag-in-box</h3>
+            <p class="product__fmt">Con rubinetto · 5 litri</p>
           </div>
-          <p class="prod_desc">Perfetto per chi consuma olio di qualità ogni giorno o per uso professionale. Il miglior prezzo al litro della gamma Oliveti Ritrovati.</p>
-          <div class="prod_footer">
-            <div class="prod_price">€50 <span>/ box</span></div>
-            <div class="qty_control" data-product="2">
-              <button class="qty_btn" data-action="dec" aria-label="Diminuisci quantità" disabled>−</button>
-              <span class="qty_val">0</span>
-              <button class="qty_btn" data-action="inc" aria-label="Aumenta quantità">+</button>
+          <p>La scorta di casa per famiglie numerose, o per chi vuole l'olio nuovo per tutto l'anno. Stesso prezzo al litro del 3 L.</p>
+          <div class="product__foot">
+            <p class="price"><strong class="num">50 €</strong><small>10 € al litro</small></p>
+            <div class="qty" data-product="bib5" data-name="Bag-in-box 5 L" data-price="50">
+              <button type="button" data-step="-1" aria-label="Togli un bag-in-box da 5 litri" disabled>−</button>
+              <output aria-live="polite">0</output>
+              <button type="button" data-step="1" aria-label="Aggiungi un bag-in-box da 5 litri">+</button>
             </div>
           </div>
         </div>
-      </div>
+      </article>
+    </div>
 
-    </div><!-- /shop_grid -->
-  </div><!-- /shop_inner -->
+    <div class="shop-info">
+      <p><strong>Come funziona.</strong> Scegli le quantità e tocca «Invia l'ordine». Ti confermiamo disponibilità, consegna e pagamento su WhatsApp.</p>
+      <p><strong>Consegna in tutta Italia.</strong> Il costo dipende da destinazione e quantità: te lo diciamo prima di confermare.</p>
+      <p><strong>Ritiro a Matera.</strong> Se sei in città puoi passare a ritirare: concordiamo giorno e luogo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-ink" id="storia" aria-labelledby="storia-title">
+  <div class="wrap story">
+    <figure class="story__img" data-reveal>
+      <img src="/img/oliveti-800.webp" srcset="/img/oliveti-800.webp 800w, /img/oliveti-1200.webp 1200w" sizes="(min-width:960px) 600px, 100vw" width="1200" height="800" alt="Olivi centenari in un campo verde nella campagna di Matera" loading="lazy">
+      <figcaption>Olivi centenari nella campagna materana, tornati a produrre.</figcaption>
+    </figure>
+    <div class="story__text">
+      <span class="eyebrow">La storia</span>
+      <h2 class="display h2" id="storia-title" data-reveal>Tremila olivi<br>ritrovati</h2>
+      <p><strong>Nelle campagne intorno a Matera migliaia di olivi centenari erano rimasti senza nessuno che se ne prendesse cura.</strong> Il prof. Francesco Linzalone li ha cercati uno a uno, ha parlato con i proprietari e li ha presi in comodato d'uso.</p>
+      <p>Poi il lavoro lento: potature, pulizia, nessun fertilizzante chimico, nessun fitofarmaco. Rispettando i tempi degli alberi, che oggi sono circa tremila e sono tornati a dare olive.</p>
+      <blockquote class="quote">
+        <p>«Bella d'olivo rigogliosa pianta sorgea nel mio cortile, i rami larga e grossa molto, di colonna in guisa.»</p>
+        <cite>Omero, Odissea · i versi stampati sulle nostre confezioni</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="film" aria-labelledby="film-title">
+  <video muted loop playsinline preload="none" poster="/img/panorama-1200.webp" data-src="/images/hero-drone.mp4" aria-hidden="true"></video>
+  <div class="wrap">
+    <h2 class="display" id="film-title" data-reveal>Matera,<br>terra d'olio</h2>
+    <p data-reveal>Tufo, gravine e olivi che hanno visto passare secoli.</p>
+  </div>
+</section>
+
+<section class="section" id="olio" aria-labelledby="olio-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">L'olio</span>
+        <h2 class="display h2" id="olio-title" data-reveal>Due varietà<br>della nostra terra</h2>
+      </div>
+      <p class="lead muted" data-reveal>Un blend di varietà autoctone materane, raccolte a mano e frante entro otto ore. Niente additivi.</p>
+    </div>
+
+    <div class="oil-grid">
+      <article class="variety" data-reveal>
+        <span class="badge">Prima caratterizzazione genetica · 2026</span>
+        <h3 class="h3">Tarantina</h3>
+        <p>La varietà più nostra. Amara e ricca di polifenoli, matura tardi. Nel 2026 è stata caratterizzata geneticamente per la prima volta.</p>
+        <dl><dt>Carattere</dt><dd>Amaro, polifenolico</dd><dt>Raccolta</dt><dd>Metà novembre</dd></dl>
+      </article>
+      <article class="variety" data-reveal>
+        <span class="badge">Varietà precoce</span>
+        <h3 class="h3">Ghiannara</h3>
+        <p>Chiamata anche Gnannara. Più delicata, matura per prima e dà all'olio rotondità ed equilibrio.</p>
+        <dl><dt>Carattere</dt><dd>Delicato, equilibrato</dd><dt>Raccolta</dt><dd>Ottobre</dd></dl>
+      </article>
+    </div>
+
+    <div class="tasting" data-reveal>
+      <div class="tasting__notes">
+        <h3 class="h3">Com'è al gusto</h3>
+        <p>Al naso un fruttato medio-intenso, con sentori erbacei e mandorla verde. In bocca il piccante è persistente, l'amaro equilibrato, il finale lungo.</p>
+        <ul class="notes" aria-label="Note di degustazione">
+          <li>Fruttato medio-intenso</li><li>Erba fresca</li><li>Mandorla verde</li><li>Piccante persistente</li><li>Amaro equilibrato</li>
+        </ul>
+      </div>
+      <div>
+        <table class="spec">
+          <caption class="sr-only">Scheda del prodotto</caption>
+          <tr><th scope="row">Denominazione</th><td>Olio extravergine di oliva. Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici</td></tr>
+          <tr><th scope="row">Origine</th><td>100% italiano, campagna di Matera</td></tr>
+          <tr><th scope="row">Varietà</th><td>Tarantina, Ghiannara</td></tr>
+          <tr><th scope="row">Campagna</th><td>2026/2027 · raccolta a mano</td></tr>
+          <tr><th scope="row">Molitura</th><td>Entro 8 ore dalla raccolta</td></tr>
+          <tr><th scope="row">Conservazione</th><td>In luogo fresco e asciutto, al riparo dalla luce e da fonti di calore</td></tr>
+          <tr><th scope="row">Prodotto e imbottigliato da</th><td>Az. Agr. F.lli Quarto, C.da Due Gravine, 75100 Matera (MT)</td></tr>
+        </table>
+        <details class="label">
+          <summary>Valori nutrizionali medi per 100 ml</summary>
+          <table class="spec num">
+            <tr><th scope="row">Energia</th><td>3378 kJ / 822 kcal</td></tr>
+            <tr><th scope="row">Grassi</th><td>91,3 g</td></tr>
+            <tr class="sub"><th scope="row">di cui saturi</th><td>13,0 g</td></tr>
+            <tr><th scope="row">Carboidrati</th><td>0 g</td></tr>
+            <tr class="sub"><th scope="row">di cui zuccheri</th><td>0 g</td></tr>
+            <tr><th scope="row">Proteine</th><td>0 g</td></tr>
+            <tr><th scope="row">Sale</th><td>0 g</td></tr>
+          </table>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gold" aria-labelledby="metodo-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Il metodo</span>
+        <h2 class="display h2" id="metodo-title">Dall'albero<br>alla bottiglia</h2>
+      </div>
+      <p class="lead">Quattro passaggi, nessuna scorciatoia. Ogni fase segue i tempi degli alberi, non quelli del mercato.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Il recupero</h3><p>Individuiamo gli olivi abbandonati e li prendiamo in cura con un comodato d'uso concordato con i proprietari.</p></li>
+      <li><h3>La cura</h3><p>Potatura a vaso policonico, residui trinciati e lasciati al suolo. Zero fertilizzanti chimici, zero fitofarmaci.</p></li>
+      <li><h3>La raccolta</h3><p>A mano, varietà per varietà: la Ghiannara a ottobre, la Tarantina a metà novembre.</p></li>
+      <li><h3>La molitura</h3><p>Entro otto ore dalla raccolta, per non perdere profumi e freschezza dell'oliva appena colta.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="fondatore" aria-labelledby="fondatore-title">
+  <div class="wrap founder">
+    <figure class="founder__img" data-reveal>
+      <img src="/img/prof-800.webp" srcset="/img/prof-800.webp 800w, /img/prof-1200.webp 1200w" sizes="(min-width:960px) 480px, 100vw" width="1200" height="1800" alt="Il prof. Francesco Linzalone, fondatore di Oliveti Ritrovati, tra gli olivi" loading="lazy">
+    </figure>
+    <div class="founder__text">
+      <span class="eyebrow">Chi siamo</span>
+      <h2 class="display h2" id="fondatore-title" data-reveal>Il professore<br>degli olivi</h2>
+      <p>Francesco Linzalone è agronomo ed ex professore. La sua famiglia aveva un frantoio in Via Casalnuovo, nei Sassi di Matera, già nel 1959. Da questa storia è nata la comunità Slow Food Oliveti Ritrovati del Materano, e da lì la cooperativa.</p>
+      <ul class="creds">
+        <li>Agronomo, ex professore</li>
+        <li>Ex fiduciario Slow Food Matera</li>
+        <li>Ex coordinatore regionale delle guide Slow Food Osterie d'Italia ed Extravergini</li>
+        <li>Fondatore della comunità Slow Food Oliveti Ritrovati del Materano</li>
+      </ul>
+      <div class="award">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>
+        <div><strong>Olio lucano d'eccellenza</strong><span>Olivarum, Regione Basilicata · marzo 2023</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-ink" id="regali" aria-labelledby="regali-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Regali</span>
+        <h2 class="display h2" id="regali-title" data-reveal>Un regalo<br>con una storia</h2>
+      </div>
+      <p class="lead muted" data-reveal>Per Natale, per chi ami, per i tuoi clienti. Un olio che si fa raccontare.</p>
+    </div>
+    <div class="offer">
+      <article class="card card--feature" data-reveal>
+        <div class="gift">
+          <div class="gift__media" aria-hidden="true">
+            <img src="/img/bottiglia-720.webp" width="182" height="675" alt="" loading="lazy">
+            <img src="/img/bottiglia-720.webp" width="182" height="675" alt="" loading="lazy">
+          </div>
+          <div style="display:grid;gap:1rem">
+            <span class="badge">Natale 2026</span>
+            <h3 class="h3">Box Tavola</h3>
+            <ul class="ticks">
+              <li>Due bottiglie da 500 ml di olio nuovo</li>
+              <li>Il cartoncino con la storia degli oliveti ritrovati</li>
+              <li>Pronta da regalare</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <p class="price"><strong class="num">35 €</strong><small>a confezione</small></p>
+          <div class="qty" data-product="boxtavola" data-name="Box Tavola Natale" data-price="35">
+            <button type="button" data-step="-1" aria-label="Togli una Box Tavola" disabled>−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" data-step="1" aria-label="Aggiungi una Box Tavola">+</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <h3 class="h3">Regali aziendali</h3>
+        <p>Per clienti, collaboratori e partner: confezioni in quantità, con un biglietto a vostro nome se lo desiderate. Scriveteci quante ne servono e per quando.</p>
+        <div class="row">
+          <a class="btn btn--line" href="https://wa.me/393393792491?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20regali%20aziendali%20Oliveti%20Ritrovati.%20Ci%20servono%20circa%20___%20confezioni%20entro%20il%20___." target="_blank" rel="noopener">Chiedi un preventivo</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ristoranti" aria-labelledby="ristoranti-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Ristoranti e negozi</span>
+        <h2 class="display h2" id="ristoranti-title" data-reveal>Nella vostra<br>cucina</h2>
+      </div>
+      <p class="lead muted" data-reveal>Un extravergine del territorio, con una storia che i vostri clienti possono ascoltare.</p>
+    </div>
+    <div class="offer">
+      <article class="card" data-reveal>
+        <h3 class="h3">Fornitura</h3>
+        <ul class="ticks">
+          <li>Bag-in-box da 5 litri per la cucina</li>
+          <li>Bottiglie da 500 ml per la sala e per la rivendita</li>
+          <li>Una bottiglia d'assaggio prima di decidere</li>
+        </ul>
+        <div class="row">
+          <a class="btn btn--gold" href="https://wa.me/393393792491?text=Buongiorno%2C%20scrivo%20per%20il%20mio%20locale%20(nome%20e%20citt%C3%A0%3A%20___).%20Vorrei%20il%20listino%20per%20ristoranti%20e%20negozi%20e%20una%20bottiglia%20d'assaggio." target="_blank" rel="noopener">Chiedi listino e assaggio</a>
+        </div>
+      </article>
+      <article class="card card--feature" data-reveal>
+        <span class="badge">Da ottobre</span>
+        <h3 class="h3">Serate Novellolio</h3>
+        <p>Il professore porta nel vostro locale oli nuovi di produttori diversi e guida la degustazione. Il pubblico assaggia, vota con un'app e a fine serata esce la classifica. Tra un assaggio e l'altro, racconti, poesie e detti sull'olivo.</p>
+        <p>Il locale porta i suoi clienti, noi il nostro pubblico: si riempie la sala in due.</p>
+        <div class="row">
+          <a class="btn btn--line" href="https://wa.me/393393792491?text=Buongiorno%2C%20vorrei%20organizzare%20una%20serata%20Novellolio%20nel%20mio%20locale%20(nome%20e%20citt%C3%A0%3A%20___)." target="_blank" rel="noopener">Organizza una serata</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section band-ink" id="visite" aria-labelledby="visite-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Visite</span>
+      <h2 class="display h2" id="visite-title" data-reveal>Vieni a vedere<br>gli olivi</h2>
+    </div>
+    <div class="mosaic">
+      <img class="tall" src="/img/prof-spiega-800.webp" width="800" height="1200" alt="Il professore spiega un olivo a un gruppo di visitatori" loading="lazy">
+      <img class="wide" src="/img/tour-800.webp" srcset="/img/tour-800.webp 800w, /img/tour-1200.webp 1200w" sizes="(min-width:900px) 600px, 50vw" width="1200" height="800" alt="Visitatori tra gli olivi centenari" loading="lazy">
+      <img src="/img/grotta-800.webp" width="800" height="533" alt="Ambiente scavato nel tufo" loading="lazy">
+      <img src="/img/cappella-800.webp" width="800" height="533" alt="Cappella rupestre con affresco" loading="lazy">
+      <img class="wide" src="/img/masseria-800.webp" srcset="/img/masseria-800.webp 800w, /img/masseria-1200.webp 1200w" sizes="(min-width:900px) 600px, 50vw" width="1200" height="800" alt="Ingresso ad arco di una masseria in tufo" loading="lazy">
+      <img src="/img/frantoio-800.webp" width="800" height="533" alt="Visitatori in un antico ambiente in pietra" loading="lazy">
+    </div>
+    <div class="visits">
+      <p>Su prenotazione accompagniamo piccoli gruppi tra gli olivi centenari, nelle masserie e negli ambienti rupestri del territorio, con il racconto del professore e un assaggio dell'olio.</p>
+      <a class="btn btn--gold" href="https://wa.me/393393792491?text=Buongiorno%2C%20vorrei%20prenotare%20una%20visita%20agli%20oliveti.%20Siamo%20in%20___%20persone%2C%20periodo%3A%20___." target="_blank" rel="noopener">Prenota una visita</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div>
+      <span class="eyebrow">Domande</span>
+      <h2 class="display h2" id="faq-title" data-reveal>Prima<br>di ordinare</h2>
+    </div>
+    <div>
+      <details>
+        <summary>Come funziona l'ordine su WhatsApp?</summary>
+        <div><p>Scegli formati e quantità nello shop e tocca «Invia l'ordine». Si apre WhatsApp con un messaggio già scritto: aggiungi nome e città e invialo. Ti rispondiamo per confermare disponibilità, consegna e modalità di pagamento.</p></div>
+      </details>
+      <details>
+        <summary>Spedite in tutta Italia? Quanto costa?</summary>
+        <div><p>Sì. Il costo di spedizione dipende dalla destinazione e da quante confezioni ordini: te lo indichiamo prima che tu confermi.</p></div>
+      </details>
+      <details>
+        <summary>Posso ritirare a Matera?</summary>
+        <div><p>Sì, concordiamo insieme giorno e luogo del ritiro.</p></div>
+      </details>
+      <details>
+        <summary>Bottiglia o bag-in-box?</summary>
+        <div><p>La bottiglia è per la tavola e per i regali. Il bag-in-box è per chi usa molto olio in cucina: costa la metà al litro (10 € invece di 20 €) e, grazie alla sacca interna, l'olio non prende aria quando lo spilli.</p></div>
+      </details>
+      <details>
+        <summary>Come si conserva l'olio?</summary>
+        <div><p>In un luogo fresco e asciutto, al riparo dalla luce e da fonti di calore. Tieni la bottiglia chiusa dopo l'uso. Il termine minimo di conservazione è indicato sulla confezione.</p></div>
+      </details>
+      <details>
+        <summary>Fate forniture per ristoranti e negozi?</summary>
+        <div><p>Sì. Scriveteci dalla <a class="link" href="#ristoranti">sezione dedicata</a>: vi mandiamo il listino e, se volete, una bottiglia d'assaggio.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section band-ink" id="contatti" aria-labelledby="contatti-title">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Contatti</span>
+      <h2 class="display h2" id="contatti-title" data-reveal>Scrivici,<br>ti rispondiamo noi</h2>
+      <p class="lead muted" style="margin-top:1.25rem">Ordini, informazioni, visite: risponde direttamente il prof. Linzalone.</p>
+    </div>
+    <div class="contact__list">
+      <a href="https://wa.me/393393792491" target="_blank" rel="noopener"><span>WhatsApp</span><strong class="num">+39 339 379 2491</strong></a>
+      <a href="mailto:olivetiritrovatimatera@gmail.com"><span>Email</span><strong>olivetiritrovatimatera@gmail.com</strong></a>
+      <a href="https://www.instagram.com/olivetiritrovati" target="_blank" rel="noopener"><span>Instagram</span><strong>@olivetiritrovati</strong></a>
+      <a href="https://www.facebook.com/profile.php?id=61594858266093" target="_blank" rel="noopener"><span>Facebook</span><strong>Oliveti Ritrovati</strong></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#top">
+          <img src="/images/ring-mark.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="logo__name" style="color:var(--text)">Oliveti Ritrovati<small>Matera · Basilicata</small></span>
+        </a>
+        <p style="margin-top:1rem;max-width:36ch">Olio extravergine dagli olivi centenari recuperati nella campagna di Matera.</p>
+      </div>
+      <nav aria-label="Piè di pagina">
+        <h2>Esplora</h2>
+        <ul>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#storia">La storia</a></li>
+          <li><a href="#olio">L'olio</a></li>
+          <li><a href="#regali">Regali</a></li>
+          <li><a href="#ristoranti">Ristoranti e negozi</a></li>
+          <li><a href="#faq">Domande frequenti</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contatti</h2>
+        <ul>
+          <li><a href="https://wa.me/393393792491" target="_blank" rel="noopener">WhatsApp +39 339 379 2491</a></li>
+          <li><a href="mailto:olivetiritrovatimatera@gmail.com">olivetiritrovatimatera@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/olivetiritrovati" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61594858266093" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>Oliveti Ritrovati · Società cooperativa · Matera (MT). Olio prodotto e imbottigliato da Az. Agr. F.lli Quarto, C.da Due Gravine, 75100 Matera (MT).</p>
+      <p>Questo sito non usa cookie di profilazione né strumenti di tracciamento. Il carrello resta salvato solo nel tuo browser.</p>
+      <p>© 2026 Oliveti Ritrovati</p>
+    </div>
+    <p class="footer__mark" aria-hidden="true">Ritrovati</p>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/393393792491" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<div class="cart" id="cart" role="region" aria-label="Il tuo ordine">
+  <div class="cart__in">
+    <div class="cart__sum">
+      <span class="cart__items" id="cart-items"></span>
+      <span class="cart__total num" id="cart-total">0 €</span>
+    </div>
+    <a class="btn btn--wa" id="cart-send" href="https://wa.me/393393792491" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Invia l'ordine</a>
+  </div>
 </div>
 
-<!-- CART BAR -->
-<div class="cart_bar" id="cartBar" role="region" aria-label="Carrello" aria-live="polite">
-  <div class="cart_summary">
-    <div class="cart_items_txt" id="cartItemsTxt">0 articoli</div>
-    <div class="cart_total" id="cartTotal">€0</div>
-  </div>
-  <a href="#" class="cart_wa_btn" id="cartWaBtn" target="_blank" rel="noopener" aria-label="Ordina su WhatsApp">
-    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    Ordina su WhatsApp
-  </a>
-</div>
-
-<script>
-(function(){
-  var PRODUCTS = [
-    { name: 'Bottiglia 500ml', price: 10, unit: 'bott.' },
-    { name: 'Bag in Box 3L',   price: 30, unit: 'box'  },
-    { name: 'Bag in Box 5L',   price: 50, unit: 'box'  }
-  ];
-  var qtys = [0, 0, 0];
-
-  function updateCart() {
-    var total = 0, items = 0;
-    qtys.forEach(function(q, i){ total += q * PRODUCTS[i].price; items += q; });
-    var bar = document.getElementById('cartBar');
-    var txt = document.getElementById('cartItemsTxt');
-    var tot = document.getElementById('cartTotal');
-    var btn = document.getElementById('cartWaBtn');
-    tot.textContent = '€' + total;
-    txt.textContent = items === 1 ? '1 articolo' : items + ' articoli';
-    if (items > 0) {
-      bar.classList.add('visible');
-      var lines = [];
-      qtys.forEach(function(q, i){
-        if (q > 0) lines.push(q + '× ' + PRODUCTS[i].name + ' → €' + (q * PRODUCTS[i].price));
-      });
-      var msg = 'Buongiorno! Vorrei ordinare:\n' + lines.join('\n') + '\nTotale: €' + total + '\n\nPotete confermare disponibilità e modalità di consegna? Grazie!';
-      btn.href = 'https://wa.me/393393792491?text=' + encodeURIComponent(msg);
-    } else {
-      bar.classList.remove('visible');
-    }
-  }
-
-  document.querySelectorAll('.qty_control').forEach(function(ctrl) {
-    var idx = parseInt(ctrl.dataset.product);
-    var decBtn = ctrl.querySelector('[data-action="dec"]');
-    var incBtn = ctrl.querySelector('[data-action="inc"]');
-    var valEl  = ctrl.querySelector('.qty_val');
-    incBtn.addEventListener('click', function(){
-      qtys[idx]++;
-      valEl.textContent = qtys[idx];
-      decBtn.disabled = false;
-      updateCart();
-    });
-    decBtn.addEventListener('click', function(){
-      if (qtys[idx] > 0) {
-        qtys[idx]--;
-        valEl.textContent = qtys[idx];
-        if (qtys[idx] === 0) decBtn.disabled = true;
-        updateCart();
-      }
-    });
-  });
-})();
-</script>
-
-<section class="inside_sides">
-  <div class="flexbox_insides">
-    <div class="left_side">
-      <div class="wrapper_sides">
-        <div class="heading_side">
-          <div class="headline_side">
-            <h3 scrub-each-word="" text-split="" class="h3">cosa c'è<br/>dentro</h3>
-          </div>
-          <div class="dotted_line"></div>
-        </div>
-        <div class="wrapper_side">
-          <div class="description_inside">
-            <div class="base_txt">Il nostro olio nasce da olive selezionate a mano da olivi centenari della campagna materana.</div>
-          </div>
-          <div class="cms_inside">
-            <div class="list_icon">
-              <div class="flex_inside">
-                <div class="circle_inside" aria-hidden="true"></div>
-                <div class="caption_inside"><div class="base_txt">Varietà Tarantina — amara, polifenolica, raccolta a metà novembre</div></div>
-              </div>
-              <div class="flex_inside">
-                <div class="circle_inside" aria-hidden="true"></div>
-                <div class="caption_inside"><div class="base_txt">Varietà Ghiannara — delicata, precoce, raccolta ad ottobre</div></div>
-              </div>
-              <div class="flex_inside">
-                <div class="circle_inside" aria-hidden="true"></div>
-                <div class="caption_inside"><div class="base_txt">0 fertilizzanti chimici, 0 fitofarmaci — metodo naturale integrale</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="right_side">
-      <div class="image_box sides">
-        <img src="images/ulivi.jpg" loading="lazy" alt="Radici di ulivi centenari materani" class="image"/>
-      </div>
-    </div>
-  </div>
-  <div class="flexbox_insides">
-    <div class="left_side">
-      <div class="wrapper_side">
-        <div class="md_txts">
-          <div text-split="" scrub-each-word="" class="md_txt">Nessun compromesso.</div>
-          <div scrub-each-word="" text-split="" class="md_txt">Nessuna scorciatoia.</div>
-        </div>
-        <div class="bold_cap">
-          <div text-split="" scrub-each-word="" class="bold_txt">solo sapore autentico in ogni bottiglia</div>
-        </div>
-      </div>
-    </div>
-    <div class="right_side">
-      <div class="image_box sides">
-        <img src="images/oliveto-panorama.jpg" loading="lazy" alt="Panoramica oliveti con Matera sullo sfondo" class="image"/>
-      </div>
-    </div>
-  </div>
-  <div class="flexbox_insides">
-    <div class="left_side">
-      <div class="wrapper_sides">
-        <div class="heading_side">
-          <div class="headline_side">
-            <h3 scrub-each-word="" text-split="" class="h3">il<br/>fondatore</h3>
-          </div>
-          <div class="dotted_line"></div>
-        </div>
-        <div class="wrapper_side">
-          <div class="description_inside">
-            <div class="base_txt">Prof. Francesco Linzalone — agronomo, ex professore, ex fiduciario Slow Food Matera, ex coordinatore regionale guide Osterie d'Italia ed Extravergini.</div>
-          </div>
-          <div class="cms_inside">
-            <div class="list_icon">
-              <div class="flex_inside">
-                <div class="circle_inside" aria-hidden="true"></div>
-                <div class="caption_inside"><div class="base_txt">Famiglia con frantoio storico in Via Casalnuovo — Sassi di Matera — dal 1959</div></div>
-              </div>
-              <div class="flex_inside">
-                <div class="circle_inside" aria-hidden="true"></div>
-                <div class="caption_inside"><div class="base_txt">~3000 olivi centenari recuperati con comodato d'uso dai proprietari</div></div>
-              </div>
-              <div class="flex_inside">
-                <div class="circle_inside" aria-hidden="true"></div>
-                <div class="caption_inside"><div class="base_txt">Comunità Slow Food OLIVETI RITROVATI DEL MATERANO</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="right_side">
-      <div class="image_box sides">
-        <img src="images/prof-linzalone.jpg" loading="lazy" alt="Prof. Francesco Linzalone, fondatore di Oliveti Ritrovati" class="image"/>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="tradition" class="traditions">
-  <div class="wrapper_base tradition_creation">
-    <div>
-      <h2 scrub-each-word="" text-split="" class="h2 dark_heading">tradizione<br/>&amp; metodo</h2>
-      <div class="dark_paragraph">
-        <div class="base_txt dark_paragraph">Dalla potatura degli ulivi alla molitura in frantoio entro 8 ore dalla raccolta: rispettiamo ogni fase della natura.</div>
-      </div>
-    </div>
-    <div class="cms_traditions">
-      <div class="flex_traditions">
-        <div class="item_tradition">
-          <div class="title_tradition">
-            <div class="traditional_number"><div class="number_txt">01</div></div>
-            <div class="ch_tradition"><div class="base_txt dark_paragraph">~3000 olivi centenari salvati dall'abbandono</div></div>
-          </div>
-          <div class="image_box">
-            <img src="images/oliveti-centenari.jpg" loading="lazy" alt="Olivi centenari della campagna materana" class="image"/>
-          </div>
-        </div>
-        <div class="item_tradition">
-          <div class="title_tradition">
-            <div class="traditional_number"><div class="number_txt">02</div></div>
-            <div class="ch_tradition"><div class="base_txt dark_paragraph">Raccolta a mano, rispettando i tempi della natura</div></div>
-          </div>
-          <div class="image_box">
-            <img src="images/tour-oliveto.jpg" loading="lazy" alt="Raccolta delle olive negli oliveti materani" class="image"/>
-          </div>
-        </div>
-        <div class="item_tradition">
-          <div class="title_tradition">
-            <div class="traditional_number"><div class="number_txt">03</div></div>
-            <div class="ch_tradition"><div class="base_txt dark_paragraph">Molitura entro 8 ore: massima qualità e freschezza</div></div>
-          </div>
-          <div class="image_box">
-            <img src="images/frantoio-antico.jpg" loading="lazy" alt="Interno del frantoio rupestre in tufo" class="image"/>
-          </div>
-        </div>
-        <div class="item_tradition">
-          <div class="title_tradition">
-            <div class="traditional_number"><div class="number_txt">04</div></div>
-            <div class="ch_tradition"><div class="base_txt dark_paragraph">Imbottigliamento nel frantoio rupestre in tufo dal 1959</div></div>
-          </div>
-          <div class="image_box">
-            <img src="images/masseria-interno.jpg" loading="lazy" alt="Interno della masseria storica in tufo" class="image"/>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrapper_base special_jar">
-    <div class="middle_matters">
-      <h2 scrub-each-word="" text-split="" class="h2 dark_heading middle">perché il<br/>prodotto conta</h2>
-      <div class="box_ch">
-        <div class="base_txt dark_paragraph">Una bottiglia da 500ml che racchiude secoli di storia, terra e cura — a soli €10.</div>
-      </div>
-      <div class="tags_abs">
-        <div class="tag_one ff">100% naturale</div>
-        <div class="tag_one ss">varietà certificate</div>
-        <div class="tag_one tt">OLIVARUM 2023</div>
-      </div>
-    </div>
-    <div class="cms_grid">
-      <div class="jar_grid">
-        <div class="cms_item">
-          <div>
-            <div class="title_flex">
-              <div class="circle_inside dark_brown" aria-hidden="true"></div>
-              <div><div class="base_txt dark_paragraph">Premio OLIVARUM 2023</div></div>
-            </div>
-            <div class="p_why">
-              <div class="base_txt dark_paragraph">Riconosciuto come Olio Lucano d'Eccellenza alla manifestazione OLIVARUM della Regione Basilicata, marzo 2023.</div>
-            </div>
-            <div class="image_why">
-              <img src="images/masseria.jpg" loading="lazy" alt="Masseria degli oliveti" class="image"/>
-            </div>
-          </div>
-        </div>
-        <div class="cms_item">
-          <div>
-            <div class="title_flex">
-              <div class="circle_inside dark_brown" aria-hidden="true"></div>
-              <div><div class="base_txt dark_paragraph">Slow Food Basilicata</div></div>
-            </div>
-            <div class="p_why">
-              <div class="base_txt dark_paragraph">Nati come costola della Comunità Slow Food OLIVETI RITROVATI DEL MATERANO, con il Prof. Francesco Linzalone — ex fiduciario Slow Food Matera.</div>
-            </div>
-            <div class="image_why">
-              <img src="images/cappella-rupestre.jpg" loading="lazy" alt="Cappella rupestre materana" class="image"/>
-            </div>
-          </div>
-        </div>
-        <div class="cms_item">
-          <div>
-            <div class="title_flex">
-              <div class="circle_inside dark_brown" aria-hidden="true"></div>
-              <div><div class="base_txt dark_paragraph">Produzione limitata</div></div>
-            </div>
-            <div class="p_why">
-              <div class="base_txt dark_paragraph">Quantità limitata ogni anno. Ogni bottiglia rappresenta il lavoro di una stagione intera — prenotala prima che finisca.</div>
-            </div>
-            <div class="image_why">
-              <img src="images/masseria-interno.jpg" loading="lazy" alt="Interno masseria in tufo" class="image"/>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="background_grain"></div>
-  </div>
-</section>
-
-<section class="fullsize">
-  <div class="content_cta">
-    <div>
-      <div class="h2_box_cta">
-        <h2 scrub-each-word="" text-split="" class="h2">scopri la magia<br/>di un olio<br/>ritrovato</h2>
-        <a href="https://wa.me/393393792491" target="_blank" rel="noopener" class="button spec_buy w-inline-block">
-          <div class="button_txt">ordina ora</div>
-          <div class="back_color_button"></div>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="abs_bg">
-    <div class="overlay_image"></div>
-    <div class="background_image">
-      <video autoplay muted loop playsinline poster="images/hero-oliveto.jpg" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;">
-        <source src="images/hero-drone.mp4" type="video/mp4"/>
-        <img src="images/hero-oliveto.jpg" alt="Oliveti Ritrovati Matera"/>
-      </video>
-    </div>
-  </div>
-</section>
-
-<section id="newsletter" style="background:var(--nero);border-top:1px solid rgba(196,168,74,.15);padding:6rem 2rem;">
-  <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:5rem;align-items:center;">
-    <!-- LEFT -->
-    <div>
-      <span style="font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);display:block;margin-bottom:1rem;">Contatti</span>
-      <h2 style="font-family:'Salmond',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;color:var(--bianco);text-transform:uppercase;line-height:1;margin:0 0 1.25rem;">Scrivici.<br/>Vieni a<br/>trovarci.</h2>
-      <p style="font-size:.95rem;color:var(--tufo);line-height:1.75;max-width:380px;margin:0 0 2.5rem;">Per ordinare, ricevere informazioni o prenotare una visita guidata agli oliveti di Matera.</p>
-      <!-- WA -->
-      <a href="https://wa.me/393393792491" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;background:var(--oro);color:var(--nero);text-decoration:none;font-family:'GraphikX',sans-serif;font-size:.9rem;font-weight:700;padding:1rem 1.5rem;border-radius:8px;margin-bottom:.75rem;min-height:52px;letter-spacing:.02em;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        WhatsApp · +39 339 379 2491
-      </a>
-      <!-- Email -->
-      <a href="mailto:olivetiritrovatimatera@gmail.com" style="display:flex;align-items:center;gap:12px;color:var(--bianco);text-decoration:none;font-family:'GraphikX',sans-serif;font-size:.85rem;padding:1rem 1.5rem;border-radius:8px;border:1px solid rgba(196,168,74,.2);margin-bottom:1.25rem;min-height:52px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--oro);"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        olivetiritrovatimatera@gmail.com
-      </a>
-      <!-- Social row -->
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
-        <a href="https://www.instagram.com/olivetiritrovati" target="_blank" rel="noopener" aria-label="Instagram" style="display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'GraphikX',sans-serif;font-size:.75rem;color:var(--tufo);border:1px solid rgba(196,168,74,.15);padding:.55rem 1rem;border-radius:100em;min-height:44px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          @olivetiritrovati
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61594858266093" target="_blank" rel="noopener" aria-label="Facebook" style="display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'GraphikX',sans-serif;font-size:.75rem;color:var(--tufo);border:1px solid rgba(196,168,74,.15);padding:.55rem 1rem;border-radius:100em;min-height:44px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          Facebook
-        </a>
-      </div>
-    </div>
-    <!-- RIGHT — foto -->
-    <div class="contatti_foto_col">
-      <img src="images/prof-linzalone.jpg" loading="lazy" alt="Prof. Francesco Linzalone, fondatore di Oliveti Ritrovati" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;clip-path:polygon(3% 0%,97% 2%,100% 98%,0% 100%);"/>
-      <p style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tufo);text-align:center;margin-top:.75rem;">Prof. Francesco Linzalone · Fondatore</p>
-    </div>
-  </div>
-  <style>
-    @media(max-width:767px){
-      #newsletter > div { grid-template-columns:1fr !important; gap:2.5rem !important; }
-      #newsletter { padding:3.5rem 1.25rem !important; }
-      .contatti_foto_col { display:none; }
-    }
-  </style>
-</section>
-
-<section class="footer">
-  <div class="wrapper_footer">
-    <div class="ht_txt_footer">
-      <div class="footer_txt">Oliveti Ritrovati</div>
-    </div>
-    <div class="footer_menu">
-      <div class="left_menus">
-        <div class="m_footer">
-          <a href="#" aria-current="page" class="f-link w-inline-block w--current"><div>olio</div></a>
-          <a href="#tradition" class="f-link w-inline-block"><div>storia</div></a>
-          <a href="#acquista" class="f-link w-inline-block"><div>acquista</div></a>
-        </div>
-        <div class="m_footer">
-          <a href="#newsletter" class="f-link w-inline-block"><div>contatti</div></a>
-          <a href="https://wa.me/393393792491" target="_blank" rel="noopener" class="f-link w-inline-block"><div>ordina via whatsapp</div></a>
-        </div>
-      </div>
-      <div class="right_menus links_ig">
-        <div class="m_footer special_footer">
-          <a href="#" class="f-link w-inline-block"><div>Matera, Basilicata, IT</div></a>
-          <a href="mailto:olivetiritrovatimatera@gmail.com" class="f-link w-inline-block"><div>olivetiritrovatimatera@gmail.com</div></a>
-        </div>
-        <div class="m_footer">
-          <a aria-label="Instagram Oliveti Ritrovati" href="https://www.instagram.com/olivetiritrovati" target="_blank" rel="noopener" class="instagram_link w-inline-block">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a aria-label="Facebook Oliveti Ritrovati" href="https://www.facebook.com/profile.php?id=61594858266093" target="_blank" rel="noopener" class="instagram_link w-inline-block">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="dot_line_footer">
-    <div class="dotted_line"></div>
-  </div>
-  <div class="last_links">
-    <div>
-      <div class="f-link"><span class="span_year">2025</span> © oliveti ritrovati</div>
-    </div>
-    <div class="right_menus">
-      <div class="m_footer special_footer">
-        <a href="#" class="f-link w-inline-block"><div>tutti i diritti riservati</div></a>
-      </div>
-      <div class="m_footer">
-        <a href="https://wa.me/393393792491" target="_blank" rel="noopener" class="f-link w-inline-block"><div>+39 339 379 2491</div></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@0.2.28/bundled/lenis.js"></script>
-<script>
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  direction: 'vertical',
-  smooth: true,
-  mouseMultiplier: 1,
-  smoothTouch: false,
-  touchMultiplier: 2,
-  infinite: false,
-});
-function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-requestAnimationFrame(raf);
-</script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  document.body.classList.add(navigator.platform.toUpperCase().indexOf('MAC') >= 0 ? 'mac' : 'windows');
-});
-document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.span_year').forEach(el => { el.textContent = new Date().getFullYear(); });
-});
-document.addEventListener('DOMContentLoaded', function () {
-  const toggle = document.getElementById('menu_toggle');
-  const menu = document.getElementById('mobile_menu');
-  const labelOpen = document.getElementById('menu_label_open');
-  const labelClose = document.getElementById('menu_label_close');
-  const hamburgerIcon = document.getElementById('hamburger_icon');
-  if (toggle && menu) {
-    toggle.addEventListener('click', function (e) {
-      e.preventDefault();
-      const open = menu.classList.toggle('open');
-      document.body.classList.toggle('menu_open', open);
-      if (labelOpen) labelOpen.style.display = open ? 'none' : '';
-      if (labelClose) labelClose.style.display = open ? '' : 'none';
-      if (hamburgerIcon) {
-        hamburgerIcon.style.transform = open ? 'rotate(45deg)' : '';
-        hamburgerIcon.querySelector('.second').style.opacity = open ? '0' : '';
-      }
-      toggle.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
-    });
-    // chiudi menu cliccando i link interni
-    menu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        menu.classList.remove('open');
-        document.body.classList.remove('menu_open');
-        if (labelOpen) labelOpen.style.display = '';
-        if (labelClose) labelClose.style.display = 'none';
-        if (hamburgerIcon) {
-          hamburgerIcon.style.transform = '';
-          hamburgerIcon.querySelector('.second').style.opacity = '';
-        }
-      });
-    });
-    // tasto chiudi dentro il menu
-    const closeBtn = document.getElementById('mobile_close_btn');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        menu.classList.remove('open');
-        document.body.classList.remove('menu_open');
-        if (labelOpen) labelOpen.style.display = '';
-        if (labelClose) labelClose.style.display = 'none';
-        if (hamburgerIcon) {
-          hamburgerIcon.style.transform = '';
-          hamburgerIcon.querySelector('.second').style.opacity = '';
-        }
-      });
-    }
-  }
-});
-document.addEventListener('DOMContentLoaded', function () {
-  const header = document.querySelector('.header');
-  const sections = document.querySelectorAll('#tradition, #newsletter');
-  function onScroll() {
-    let found = false;
-    sections.forEach(section => {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-        header.classList.add('difference'); found = true;
-      }
-    });
-    if (!found) header.classList.remove('difference');
-  }
-  window.addEventListener('scroll', onScroll);
-  onScroll();
-});
-</script>
-
-<script src="https://unpkg.com/split-type"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-window.addEventListener('DOMContentLoaded', () => {
-  if (typeof SplitType === 'undefined' || typeof gsap === 'undefined') return;
-  new SplitType('[text-split]', { types: 'words, chars', tagName: 'span' });
-  document.querySelectorAll('[scrub-each-word]').forEach(el => {
-    let tl = gsap.timeline({
-      scrollTrigger: { trigger: el, start: 'top 90%', end: 'top center', scrub: true }
-    });
-    tl.from(el.querySelectorAll('.word'), { opacity: 0.2, duration: 0.2, ease: 'power1.out', stagger: { each: 0.4 } });
-  });
-  gsap.set('[text-split]', { opacity: 1 });
-});
-</script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script>
-window.addEventListener('DOMContentLoaded', () => {
-  if (typeof gsap === 'undefined') return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Bottiglia visibile su tutto il sito — nessun fade/parallax
-
-  // ── SEZIONI DINAMICHE ─────────────────────────────
-  // Immagini slide in da destra
-  gsap.utils.toArray('.image_box.sides').forEach((el, i) => {
-    gsap.from(el, {
-      xPercent: i % 2 === 0 ? 15 : -15,
-      opacity: 0,
-      duration: 1.2,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
-    });
-  });
-
-  // Tradition items stagger
-  gsap.from('.item_tradition', {
-    y: 60, opacity: 0, stagger: 0.15, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.cms_traditions', start: 'top 80%' },
-  });
-
-  // cms_item cards
-  gsap.from('.cms_item', {
-    y: 50, opacity: 0, stagger: 0.12, duration: 0.9, ease: 'power2.out',
-    scrollTrigger: { trigger: '.cms_grid', start: 'top 80%' },
-  });
-
-  // angle_part h2
-  gsap.from('.angle_part .h2_box', {
-    y: 40, opacity: 0, duration: 1.1, ease: 'power2.out',
-    scrollTrigger: { trigger: '.angle_part', start: 'top 75%' },
-  });
-});
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
-<script>
-// ── THREE.JS BOTTIGLIA 3D (GLB) ───────────────────────────────
-(function () {
-  if (typeof THREE === 'undefined') return;
-  const canvas = document.getElementById('bottle3d');
-  if (!canvas) return;
-
-  const isMobile = window.innerWidth < 768;
-  const container = canvas.parentElement; // .j_p
-  // Su desktop j_p ha scale(1.5) in CSS: il canvas deve renderare 1.5× il suo offset
-  const cssScale = isMobile ? 1 : 1.5;
-  const W = Math.round((container.offsetWidth  || (isMobile ? window.innerWidth : 608)) * cssScale);
-  const H = Math.round((container.offsetHeight || (isMobile ? window.innerHeight * 0.5 : 656)) * cssScale);
-
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(W, H);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.4;
-  renderer.outputEncoding = THREE.sRGBEncoding;
-
-  const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(22, W / H, 0.1, 100);
-  camera.position.set(0, 0, 9);
-
-  // Lights
-  scene.add(new THREE.AmbientLight(0xfff8e7, 0.7));
-  const key = new THREE.DirectionalLight(0xfff5d6, 2.2);
-  key.position.set(3, 5, 5);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xC4A84A, 0.5);
-  fill.position.set(-4, 0, 2);
-  scene.add(fill);
-  const rim = new THREE.PointLight(0xC4A84A, 1.0, 14);
-  rim.position.set(0, 3, -3);
-  scene.add(rim);
-
-  let group = null;
-  // proxy GSAP-animabile
-  const rot = { x: 0 };
-
-  const loader = new THREE.GLTFLoader();
-  loader.load('bottiglia.glb', (gltf) => {
-    group = gltf.scene;
-    const box    = new THREE.Box3().setFromObject(group);
-    const center = box.getCenter(new THREE.Vector3());
-    const size   = box.getSize(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z);
-    group.position.sub(center);
-    group.scale.setScalar(2.2 / maxDim);
-    group.rotation.z = 0.38;
-    group.rotation.x = rot.x;
-    scene.add(group);
-    // Mostra canvas, nascondi spinner
-    canvas.style.opacity = '1';
-    const loader_el = document.getElementById('bottle-loader');
-    if (loader_el) loader_el.style.display = 'none';
-
-    // Scroll-driven su TUTTO il sito — ferma se non scrolla
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      gsap.to(rot, {
-        x: Math.PI * 1.8,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: 'body',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.8,
-        },
-        onUpdate: () => { if (group) group.rotation.x = rot.x; },
-      });
-    }
-  });
-
-  let rafId = null;
-  function animate() {
-    rafId = requestAnimationFrame(animate);
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  window.addEventListener('resize', () => {
-    const m = window.innerWidth < 768;
-    const s = m ? 1 : 1.5;
-    const nW = Math.round((container.offsetWidth  || window.innerWidth) * s);
-    const nH = Math.round((container.offsetHeight || window.innerHeight) * s);
-    renderer.setSize(nW, nH);
-    camera.aspect = nW / nH;
-    camera.updateProjectionMatrix();
-  });
-})();
-</script>
-
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
