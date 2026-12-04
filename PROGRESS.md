@@ -4,13 +4,15 @@
 
 ### ✅ Moduli funzionanti (produzione: oliveti-ritrovati.vercel.app)
 - Homepage statica unica, nessun build
-- Shop con carrello in localStorage (`or_cart_v1`) → messaggio WhatsApp precompilato
+- Shop con carrello in localStorage (`or_cart_v1`) → **riepilogo ordine** (quantità modificabili, spedizione/ritiro, nome, indirizzo, note, consenso privacy) → WhatsApp con ordine completo; dopo l'invio il carrello si svuota (con "Annulla")
   - Bottiglia 500 ml 10 € · Bag-in-box 3 L 30 € · 5 L 50 € · Box Tavola Natale 35 € · Adozione olivo 49 €/anno
 - Hero 3D (`assets/bottle3d.js`, three.js r187 self-hosted): bottiglia con etichetta vera, mostra i versi di Omero, si svita, versa olio verde, torna dritta
   - Adattato all'altezza dello schermo (MacBook con barre, iPhone SE): titolo, bottiglia e pulsanti sempre nel primo schermo
   - Rotazione rallentata (feedback 04/12: su iPhone girava troppo veloce all'inizio)
 - Sezioni: hero, prove, shop, storia, video, olio (scheda degustazione nuova), metodo, fondatore, regali, **adotta un olivo**, ristoranti, visite, FAQ, contatti (+ "Avvisami alla raccolta" su WhatsApp)
 - SEO: canonical, OG/Twitter, JSON-LD Organization + Product (anche adozione), sitemap, robots, 404
+- Pagine legali: `/privacy` (GDPR art. 13 + cookie) e `/condizioni` (recesso 14 gg, garanzia, adozione); avviso privacy al primo scroll
+- Statistiche: Vercel Web Analytics attivo dal 04/12 (senza cookie; i browser automatici sono esclusi)
 - Sicurezza: CSP, X-Frame-Options, COOP; `/outreach` dietro login lato server (`middleware.js`)
 - Cache: `/assets` sempre rivalidato + `?v=N` negli URL (causa del hero rotto visto su Mac: CSS vecchio in cache 7 giorni)
 - QA a 8 viewport con Playwright (script in scratchpad, ricetta in PROJECT.md)
@@ -20,7 +22,7 @@
 
 ### ❌ Non ancora fatto (serve un dato di Emanuele → vedi ROADMAP.md)
 - P.IVA / REA / sede legale nel footer
-- Pagine /privacy e /condizioni, costo spedizione, metodi di pagamento
+- P.IVA nelle pagine legali; costo spedizione e metodi di pagamento
 - Conferma prezzo adozione 49 € e contenuti
 - Recensioni reali, analisi di laboratorio, conferma premio Olivarum
 - Correzioni etichetta (Giovanni Lacertosa), citazione Odissea
@@ -40,6 +42,6 @@
 4. Recensioni vere dopo le consegne di Natale
 
 ### 🔧 Proposte di miglioramento
-- Vercel Web Analytics (senza cookie, gratis su Hobby) per sapere quali sezioni portano ordini
-- Foto ad alta risoluzione della bottiglia scontornata come fallback per chi non ha WebGL o ha il risparmio animazioni attivo
+- Spedizione a prezzo fisso calcolata nel riepilogo (serve la tariffa del corriere)
+- Pagamento anticipato con link (Satispay / PayPal.me) nella risposta WhatsApp, già scritto
 - "Diario della campagna" mensile: contenuto per adottanti, canale WhatsApp e SEO

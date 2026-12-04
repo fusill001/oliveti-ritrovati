@@ -34,7 +34,8 @@ Vendere l'olio extravergine degli olivi centenari recuperati a Matera, direttame
 - `outreach/.env` (locale): `GMAIL_USER`, `GMAIL_APP_PASSWORD`
 
 ## Decisioni Architetturali
-- Ordini via **WhatsApp** (carrello in localStorage `or_cart_v1` → messaggio precompilato al 393393792491). Niente Stripe.
+- Ordini via **WhatsApp**: carrello in localStorage `or_cart_v1` → `<dialog id="checkout">` (dati consegna + consenso) → wa.me al 393393792491, poi carrello svuotato. Nessun dato personale salvato sul sito. Niente Stripe.
+- Privacy: solo storage tecnico (`or_cart_v1`, `or_notice`) + Vercel Web Analytics senza cookie → nessun banner di consenso obbligatorio, solo avviso informativo. Pagine `public/privacy.html`, `public/condizioni.html`: aggiornarle se cambiano fornitori o trattamenti.
 - Prezzi decisi da Emanuele (04/12/26): bottiglia 500 ml 10 €, bag-in-box 3 L 30 €, 5 L 50 €, Box Natale 35 €, Adozione olivo 49 €/anno (da confermare).
 - Asset con query di versione (`?v=N`) e `/assets` in `must-revalidate`: **a ogni modifica di CSS/JS alzare `?v=` in index.html**. Immagini e font restano in cache 7 giorni.
 - Bottiglia 3D costruita in codice (non GLB) con etichetta vera da `brand/oliveti-ritrovati-etichetta.pdf`.

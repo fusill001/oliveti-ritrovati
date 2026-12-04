@@ -7,7 +7,7 @@
 
 ## 🔴 Ora — serve un dato di Emanuele
 1. P.IVA, REA e sede legale nel footer (obbligo D.Lgs 70/2003)
-2. Pagine /privacy e /condizioni (recesso 14 giorni, garanzia, spedizioni)
+2. ✅ Pagine /privacy e /condizioni fatte (04/12) — manca solo la P.IVA del titolare
 3. Costo di spedizione fisso e metodi di pagamento (bonifico? contrassegno? Satispay?)
 4. Conferma prezzo e contenuti dell'adozione (49 €/anno)
 5. Google Business Profile: creare il profilo con `GOOGLE_BUSINESS.md`
@@ -22,4 +22,4 @@
 10. Pagina dedicata per ogni formato (SEO "olio extravergine Matera 5 litri")
 11. Diario della campagna: 1 post al mese (fioritura, allegagione, raccolta) — alimenta adozioni e canale WhatsApp
 12. Dominio personalizzato (quando c'è budget, ~10 €/anno)
-13. Analytics senza cookie (Vercel Web Analytics) per capire da dove arrivano gli ordini
+13. ✅ Vercel Web Analytics attivo (04/12)
