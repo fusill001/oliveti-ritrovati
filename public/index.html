@@ -25,7 +25,7 @@
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/salmond-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/bottiglia-720.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2'))d.classList.add('has-3d')}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {
@@ -220,7 +220,7 @@
     </div>
 
     <div class="shop-info">
-      <p><strong>Come funziona.</strong> Scegli le quantità e tocca «Invia l'ordine». Ti confermiamo disponibilità, consegna e pagamento su WhatsApp.</p>
+      <p><strong>Come funziona.</strong> Scegli le quantità e tocca «Completa l'ordine»: scrivi nome e consegna e l'ordine parte su WhatsApp. Ti confermiamo disponibilità, spedizione e pagamento.</p>
       <p><strong>Consegna in tutta Italia.</strong> Il costo dipende da destinazione e quantità: te lo diciamo prima di confermare.</p>
       <p><strong>Ritiro a Matera.</strong> Se sei in città puoi passare a ritirare: concordiamo giorno e luogo.</p>
     </div>
@@ -496,7 +496,7 @@
     <div>
       <details>
         <summary>Come funziona l'ordine su WhatsApp?</summary>
-        <div><p>Scegli formati e quantità nello shop e tocca «Invia l'ordine». Si apre WhatsApp con un messaggio già scritto: aggiungi nome e città e invialo. Ti rispondiamo per confermare disponibilità, consegna e modalità di pagamento.</p></div>
+        <div><p>Scegli formati e quantità nello shop e tocca «Completa l'ordine», scrivi nome e indirizzo e premi «Invia su WhatsApp»: si apre la chat con l'ordine già scritto, devi solo inviarlo. Ti rispondiamo per confermare disponibilità, consegna e modalità di pagamento.</p></div>
       </details>
       <details>
         <summary>Spedite in tutta Italia? Quanto costa?</summary>
@@ -578,7 +578,7 @@
     </div>
     <div class="footer__legal">
       <p>Oliveti Ritrovati · Società cooperativa · Matera (MT). Olio prodotto e imbottigliato da Az. Agr. F.lli Quarto, C.da Due Gravine, 75100 Matera (MT).</p>
-      <p>Questo sito non usa cookie di profilazione né strumenti di tracciamento. Il carrello resta salvato solo nel tuo browser.</p>
+      <p><a href="/privacy">Privacy</a> · <a href="/privacy#cookie">Cookie</a> · <a href="/condizioni">Condizioni di vendita</a> · Niente cookie di profilazione, statistiche di visita anonime.</p>
       <p>© 2026 Oliveti Ritrovati</p>
     </div>
     <p class="footer__mark" aria-hidden="true">Ritrovati</p>
@@ -593,12 +593,44 @@
       <span class="cart__items" id="cart-items"></span>
       <span class="cart__total num" id="cart-total">0 €</span>
     </div>
-    <a class="btn btn--wa" id="cart-send" href="https://wa.me/393393792491" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Invia l'ordine</a>
+    <button type="button" class="btn btn--gold" id="cart-open">Completa l'ordine</button>
   </div>
 </div>
 
+<dialog class="checkout" id="checkout" aria-labelledby="co-title">
+  <form class="checkout__in" id="co-form">
+    <div class="checkout__head">
+      <h2 id="co-title">Il tuo ordine</h2>
+      <button type="button" class="checkout__x" data-close aria-label="Chiudi">×</button>
+    </div>
+    <ul class="co-lines" id="co-lines"></ul>
+    <p class="co-total"><span>Totale prodotti</span><strong class="num" id="co-total">0 €</strong></p>
+    <p class="co-hint">Spediamo in tutta Italia. Il costo di spedizione e come pagare te li scriviamo su WhatsApp, prima che tu paghi.</p>
+    <fieldset class="co-field co-choice">
+      <legend>Consegna</legend>
+      <label><input type="radio" name="consegna" value="spedizione" checked> Spedizione</label>
+      <label><input type="radio" name="consegna" value="ritiro"> Ritiro a Matera</label>
+    </fieldset>
+    <label class="co-field">Nome e cognome<input name="nome" required autocomplete="name" maxlength="80"></label>
+    <label class="co-field" data-ship>Indirizzo di consegna<textarea name="indirizzo" rows="2" autocomplete="street-address" maxlength="200" placeholder="Via e numero, CAP, città"></textarea></label>
+    <label class="co-field"><span>Note <span class="muted">(facoltative)</span></span><textarea name="note" rows="2" maxlength="300" placeholder="Es. è un regalo, orari di consegna, citofono"></textarea></label>
+    <label class="co-ok"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="/privacy" target="_blank">informativa privacy</a> e le <a href="/condizioni" target="_blank">condizioni di vendita</a></span></label>
+    <button class="btn btn--wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Invia su WhatsApp</button>
+    <p class="co-hint">Si apre WhatsApp con l'ordine già scritto: ti basta premere invio. I tuoi dati non vengono salvati sul sito.</p>
+    <button type="button" class="co-clear" id="co-clear">Svuota il carrello</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">Annulla</button></div>
+
+<div class="notice" id="notice" role="region" aria-label="Privacy" hidden>
+  <p>Niente cookie di profilazione, solo statistiche di visita anonime. <a href="/privacy#cookie">Dettagli</a></p>
+  <button type="button">Ok</button>
+</div>
+
 <script type="importmap">{"imports":{"three":"/assets/vendor/three.module.min.js"}}</script>
-<script src="/assets/site.js?v=6" defer></script>
-<script type="module" src="/assets/bottle3d.js?v=6"></script>
+<script src="/assets/site.js?v=7" defer></script>
+<script type="module" src="/assets/bottle3d.js?v=7"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

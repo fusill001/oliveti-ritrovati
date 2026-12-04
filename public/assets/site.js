@@ -32,7 +32,18 @@
   const cartEl = document.getElementById('cart');
   const itemsEl = document.getElementById('cart-items');
   const totalEl = document.getElementById('cart-total');
-  const sendEl = document.getElementById('cart-send');
+  const dlg = document.getElementById('checkout');
+  const form = document.getElementById('co-form');
+  const linesEl = document.getElementById('co-lines');
+  const coTotal = document.getElementById('co-total');
+  const toast = document.getElementById('toast');
+
+  const lineList = () => Object.entries(cart).map(([id, q]) => ({ id, q, ...products[id] }));
+  const setQty = (id, q) => {
+    q = Math.max(0, Math.min(99, q));
+    if (q) cart[id] = q; else delete cart[id];
+    render();
+  };
 
   const render = () => {
     controls.forEach(c => {
@@ -40,36 +51,104 @@
       c.querySelector('output').textContent = q;
       c.querySelector('[data-step="-1"]').disabled = q === 0;
     });
-    const lines = Object.entries(cart).map(([id, q]) => ({ q, ...products[id] }));
+    const lines = lineList();
     const total = lines.reduce((s, l) => s + l.q * l.price, 0);
     const open = lines.length > 0;
     cartEl.classList.toggle('is-open', open);
     document.body.classList.toggle('has-cart', open);
     cartEl.setAttribute('aria-hidden', !open);
-    sendEl.tabIndex = open ? 0 : -1;
+    cartEl.inert = !open;
     itemsEl.textContent = lines.map(l => `${l.q}× ${l.name}`).join(' · ');
     totalEl.textContent = eur(total);
-    const msg = [
-      'Buongiorno, vorrei ordinare:',
-      ...lines.map(l => `• ${l.q}× ${l.name} — ${eur(l.q * l.price)}`),
-      `Totale prodotti: ${eur(total)}`,
-      '',
-      'Nome: ',
-      'Indirizzo di consegna (via, CAP, città) oppure ritiro a Matera: ',
-    ].join('\n');
-    sendEl.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    coTotal.textContent = eur(total);
+    linesEl.replaceChildren(...lines.map(l => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="co-line__name"></span>
+        <span class="qty qty--sm"><button type="button" data-id="${l.id}" data-step="-1" aria-label="Togli uno">−</button><output>${l.q}</output><button type="button" data-id="${l.id}" data-step="1" aria-label="Aggiungi uno">+</button></span>
+        <strong class="num">${eur(l.q * l.price)}</strong>`;
+      li.firstElementChild.textContent = l.name;
+      return li;
+    }));
+    if (!open && dlg.open) dlg.close();
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {}
   };
 
   controls.forEach(c => c.addEventListener('click', e => {
     const b = e.target.closest('button[data-step]');
-    if (!b) return;
-    const id = c.dataset.product;
-    const q = Math.max(0, Math.min(99, (cart[id] || 0) + +b.dataset.step));
-    if (q) cart[id] = q; else delete cart[id];
-    render();
+    if (b) setQty(c.dataset.product, (cart[c.dataset.product] || 0) + +b.dataset.step);
   }));
+  linesEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-step]');
+    if (b) setQty(b.dataset.id, (cart[b.dataset.id] || 0) + +b.dataset.step);
+  });
+
+  // checkout: review, delivery details, privacy consent → WhatsApp
+  document.getElementById('cart-open').addEventListener('click', () => dlg.showModal());
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  const shipFields = form.querySelector('[data-ship]');
+  const syncShip = () => {
+    const ship = form.consegna.value === 'spedizione';
+    shipFields.hidden = !ship;
+    form.indirizzo.required = ship;
+  };
+  form.addEventListener('change', syncShip);
+  syncShip();
+
+  let toastTimer;
+  const showToast = (text, undo) => {
+    toast.querySelector('span').textContent = text;
+    const btn = toast.querySelector('button');
+    btn.hidden = !undo;
+    btn.onclick = () => { undo(); toast.hidden = true; };
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 9000);
+  };
+  const emptyCart = msg => {
+    const saved = { ...cart };
+    cart = {};
+    render();
+    showToast(msg, () => { cart = saved; render(); });
+  };
+  document.getElementById('co-clear').addEventListener('click', () => emptyCart('Carrello svuotato.'));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const lines = lineList();
+    const total = lines.reduce((s, l) => s + l.q * l.price, 0);
+    const ship = form.consegna.value === 'spedizione';
+    const msg = [
+      'Buongiorno, vorrei ordinare:',
+      ...lines.map(l => `• ${l.q}× ${l.name} — ${eur(l.q * l.price)}`),
+      `Totale prodotti: ${eur(total)}`,
+      '',
+      `Nome: ${form.nome.value.trim()}`,
+      ship ? `Spedizione a: ${form.indirizzo.value.trim().replace(/\s*\n\s*/g, ', ')}` : 'Ritiro a Matera',
+      ...(form.note.value.trim() ? [`Note: ${form.note.value.trim()}`] : []),
+      '',
+      'Ho letto informativa privacy e condizioni di vendita.',
+    ].join('\n');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    dlg.close();
+    form.reset();
+    syncShip();
+    emptyCart('Ordine pronto su WhatsApp: premi invio nella chat. Ti rispondiamo con spedizione e pagamento.');
+  });
   render();
+
+  // first-visit notice: only technical storage, no consent needed, so a plain "ok"
+  const notice = document.getElementById('notice');
+  try {
+    if (!localStorage.getItem('or_notice')) {
+      // appear after the first scroll, so the hero's first screen stays clean
+      addEventListener('scroll', () => { notice.hidden = false; }, { once: true, passive: true });
+      notice.querySelector('button').addEventListener('click', () => {
+        notice.hidden = true;
+        try { localStorage.setItem('or_notice', '1'); } catch {}
+      });
+    }
+  } catch {}
 
   // reveal
   const io = new IntersectionObserver(entries => entries.forEach(en => {
