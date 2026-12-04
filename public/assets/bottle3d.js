@@ -128,17 +128,23 @@ async function start() {
   const mouth = new THREE.Vector3(), axis = new THREE.Vector3(), c = new THREE.Vector3(), tg = new THREE.Vector3();
   const n1 = new THREE.Vector3(), n2 = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), tmp = new THREE.Vector3();
 
-  function updateStream(front, t, k, bottomY) {
-    bottle.updateMatrixWorld();
-    mouth.set(0, 2.06 - MID, 0).applyMatrix4(bottle.matrixWorld);
-    axis.set(0, 1, 0).transformDirection(bottle.matrixWorld);
+  // front: how far the first oil has fallen (0..1); tail: how far the last oil has fallen once the pour stops
+  function updateStream(front, tail, t, k, bottomY) {
+    // while pouring the stream follows the mouth; once it stops, the last thread keeps the path it had
+    if (tail === 0) {
+      bottle.updateMatrixWorld();
+      mouth.set(0, 2.06 - MID, 0).applyMatrix4(bottle.matrixWorld);
+      axis.set(0, 1, 0).transformDirection(bottle.matrixWorld);
+    }
     const u0 = 1.15 * k, G = 7 * k, r0 = 0.068 * k;
     // time until the oil leaves the bottom of the view
     let tMax = 0.05;
     while (mouth.y + axis.y * u0 * tMax - 0.5 * G * tMax * tMax > bottomY - 0.4 && tMax < 4) tMax += 0.02;
-    const tEnd = front * tMax;
+    const tEnd = front * tMax, tStart = tail * tMax;
+    stream.visible = tEnd - tStart > 0.02;
+    if (!stream.visible) return;
     for (let i = 0; i < RINGS; i++) {
-      const f = i / (RINGS - 1), tau = tEnd * f * f; // denser rings near the mouth
+      const f = i / (RINGS - 1), tau = tStart + (tEnd - tStart) * f * f; // denser rings near the top
       c.copy(mouth).addScaledVector(axis, u0 * tau + 0.01 * k);
       c.y -= 0.5 * G * tau * tau;
       tg.copy(axis).multiplyScalar(u0);
@@ -149,6 +155,7 @@ async function start() {
       n2.crossVectors(tg, n1);
       let r = r0 * Math.max(0.32, Math.sqrt(u0 / speed)) * (1 + 0.1 * Math.sin(38 * tau - 13 * t));
       if (front < 1) r *= Math.min(1, (1 - f) * 7 + 0.15); // rounded falling tip
+      if (tail > 0) r *= Math.min(1, f * 6 + 0.1);         // thinning last thread
       c.addScaledVector(n1, 0.018 * k * Math.sin(21 * tau - 6 * t) * f);
       for (let j = 0; j < SIDES; j++) {
         const a = (j / SIDES) * Math.PI * 2, o = (i * SIDES + j) * 3;
@@ -177,10 +184,23 @@ async function start() {
     camera.updateProjectionMatrix();
     const s = sticky.getBoundingClientRect(), r = photo.getBoundingClientRect();
     const mobile = W < 900;
+    // keep the whole (rotated) bottle inside the pinned area, shrinking it if needed
+    const fit = (q, m = 24) => {
+      const sn = Math.abs(Math.sin(q.rz)), cs = Math.abs(Math.cos(q.rz));
+      const ext = h => [sn * h / 2 + cs * 0.14 * h, cs * h / 2 + sn * 0.14 * h];
+      let [ex, ey] = ext(q.h);
+      const kx = (W / 2 - m) / ex, ky = (Hpx / 2 - m) / ey;
+      if (kx < 1 || ky < 1) { q.h *= Math.min(kx, ky); [ex, ey] = ext(q.h); }
+      q.x = Math.min(W - m - ex, Math.max(m + ex, q.x));
+      q.y = Math.min(Hpx - m - ey, Math.max(m + ey, q.y));
+      return q;
+    };
+    const pour = fit(mobile ? { x: W * 0.58, y: Hpx * 0.2, h: Hpx * 0.42, rz: 117 * DEG } : { x: W * 0.66, y: Hpx * 0.3, h: Hpx * 0.62, rz: 117 * DEG });
     poses = {
       start: { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, h: photo.offsetHeight, rz: 6 * DEG },
-      center: mobile ? { x: W * 0.5, y: Hpx * 0.36, h: Hpx * 0.5, rz: 0 } : { x: W * 0.64, y: Hpx * 0.5, h: Hpx * 0.8, rz: 0 },
-      pour: mobile ? { x: W * 0.6, y: Hpx * 0.2, h: Hpx * 0.4, rz: 117 * DEG } : { x: W * 0.68, y: Hpx * 0.33, h: Hpx * 0.66, rz: 117 * DEG },
+      center: fit(mobile ? { x: W * 0.5, y: Hpx * 0.34, h: Hpx * 0.46, rz: 0 } : { x: W * 0.64, y: Hpx * 0.5, h: Hpx * 0.8, rz: 0 }),
+      pour,
+      rest: fit(mobile ? { x: W * 0.5, y: Hpx * 0.32, h: Hpx * 0.4, rz: 0 } : { x: W * 0.66, y: Hpx * 0.5, h: Hpx * 0.74, rz: 0 }), // stands back up, uncapped
     };
   }
   layout();
@@ -199,17 +219,17 @@ async function start() {
     el.style.opacity = o;
     el.style.visibility = o < 0.02 ? 'hidden' : 'visible';
   };
-  const CAP_WINDOWS = [[0.12, 0.38], [0.41, 0.58], [0.72, 2]];
+  const CAP_WINDOWS = [[0.12, 0.38], [0.43, 0.6], [0.72, 2]];
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    p += (progress() - p) * Math.min(1, dt * 7);
+    p += (progress() - p) * Math.min(1, dt * 4); // gentle: phone flicks must not whip the bottle round
     const t = now / 1000;
 
     // text layers
     const out = seg(p, 0.02, 0.14);
-    head.style.opacity = 1 - 0.85 * out;
+    head.style.opacity = 1 - 0.94 * out;
     rings.style.opacity = 0.16 * (1 - out);
     fade(foot, 1 - out);
     caps.forEach((el, i) => {
@@ -218,29 +238,29 @@ async function start() {
     });
 
     // bottle pose
-    const toCenter = ease(seg(p, 0, 0.2)), toPour = ease(seg(p, 0.57, 0.73));
-    const { start: S, center: C, pour: P } = poses;
-    const px = lerp(lerp(S.x, C.x, toCenter), P.x, toPour);
-    const py = lerp(lerp(S.y, C.y, toCenter), P.y, toPour);
-    const ph = lerp(lerp(S.h, C.h, toCenter), P.h, toPour);
+    const toCenter = ease(seg(p, 0, 0.16)), toPour = ease(seg(p, 0.6, 0.74)), toRest = ease(seg(p, 0.9, 1));
+    const { start: S, center: C, pour: P, rest: R } = poses;
+    const px = lerp(lerp(lerp(S.x, C.x, toCenter), P.x, toPour), R.x, toRest);
+    const py = lerp(lerp(lerp(S.y, C.y, toCenter), P.y, toPour), R.y, toRest);
+    const ph = lerp(lerp(lerp(S.h, C.h, toCenter), P.h, toPour), R.h, toRest);
     const wpp = worldPerPx(), k = (ph * wpp) / H0;
     bottle.scale.setScalar(k);
     bottle.position.set((px - W / 2) * wpp, -(py - Hpx / 2) * wpp, 0);
     if (p < 0.01) idle += dt;
-    const pouring = seg(p, 0.68, 0.8);
-    bottle.rotation.z = lerp(lerp(S.rz, C.rz, toCenter), P.rz, toPour) + 0.012 * Math.sin(t * 9) * pouring;
-    bottle.rotation.y = 0.32 * Math.sin(idle * 0.7) * (1 - seg(p, 0, 0.06)) + QUOTE * ease(seg(p, 0.06, 0.2)) + (Math.PI * 2 - QUOTE) * ease(seg(p, 0.3, 0.4)) - 0.45 * toPour;
+    const pouring = seg(p, 0.7, 0.8), stopping = seg(p, 0.9, 0.99);
+    bottle.rotation.z = lerp(lerp(lerp(S.rz, C.rz, toCenter), P.rz, toPour), R.rz, toRest) + 0.012 * Math.sin(t * 9) * pouring * (1 - toRest);
+    bottle.rotation.y = 0.32 * Math.sin(idle * 0.7) * (1 - seg(p, 0, 0.06)) + QUOTE * ease(seg(p, 0.05, 0.24)) - QUOTE * ease(seg(p, 0.28, 0.42)) - 0.45 * toPour;
 
     // cap: unscrew, then lift away
-    const unscrew = ease(seg(p, 0.4, 0.5)), away = ease(seg(p, 0.49, 0.57));
+    const unscrew = ease(seg(p, 0.44, 0.53)), away = ease(seg(p, 0.52, 0.6));
     capPivot.rotation.set(0, -unscrew * Math.PI * 3, away * 0.9);
     capPivot.position.set(away * 0.7, 2.0 - MID + unscrew * 0.07 + away * 1.1, 0);
     capMat.opacity = 1 - away;
     cap.visible = away < 0.99;
 
     // oil
-    stream.visible = pouring > 0;
-    if (stream.visible) updateStream(pouring, t, k, -Hpx * wpp / 2);
+    if (pouring > 0) updateStream(pouring, stopping, t, k, -Hpx * wpp / 2);
+    else stream.visible = false;
 
     renderer.render(scene, camera);
   }

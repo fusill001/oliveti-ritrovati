@@ -25,7 +25,7 @@
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/salmond-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/bottiglia-720.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2'))d.classList.add('has-3d')}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {
@@ -34,7 +34,8 @@
     {"@type":"Organization","@id":"https://oliveti-ritrovati.vercel.app/#org","name":"Oliveti Ritrovati","url":"https://oliveti-ritrovati.vercel.app/","logo":"https://oliveti-ritrovati.vercel.app/images/ring-mark.svg","email":"olivetiritrovatimatera@gmail.com","telephone":"+39 339 379 2491","address":{"@type":"PostalAddress","addressLocality":"Matera","addressRegion":"MT","addressCountry":"IT"},"founder":{"@type":"Person","name":"Francesco Linzalone","jobTitle":"Agronomo"},"sameAs":["https://www.instagram.com/olivetiritrovati","https://www.facebook.com/profile.php?id=61594858266093"]},
     {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bottiglia 500 ml","image":"https://oliveti-ritrovati.vercel.app/img/bottiglia-720.webp","description":"Extravergine da olivi centenari della campagna di Matera, varietà Tarantina e Ghiannara. Campagna 2026/27.","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}},
     {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bag-in-box 3 L","image":"https://oliveti-ritrovati.vercel.app/img/bib-3l-720.webp","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"30.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}},
-    {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bag-in-box 5 L","image":"https://oliveti-ritrovati.vercel.app/img/bib-5l-720.webp","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"50.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}}
+    {"@type":"Product","name":"Olio extravergine di oliva Oliveti Ritrovati · bag-in-box 5 L","image":"https://oliveti-ritrovati.vercel.app/img/bib-5l-720.webp","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"50.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}},
+    {"@type":"Product","name":"Adotta un olivo centenario di Matera · 1 anno","image":"https://oliveti-ritrovati.vercel.app/img/tour-1200.webp","description":"Targhetta con il tuo nome, certificato, foto dell'albero e un litro del suo olio a fine raccolta.","brand":{"@id":"https://oliveti-ritrovati.vercel.app/#org"},"offers":{"@type":"Offer","price":"49.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@id":"https://oliveti-ritrovati.vercel.app/#org"}}}
   ]
 }
 </script>
@@ -58,6 +59,7 @@
       <a href="#storia">Storia</a>
       <a href="#olio">L'olio</a>
       <a href="#regali">Regali</a>
+      <a href="#adotta">Adotta</a>
       <a href="#ristoranti">Ristoranti</a>
       <a href="#visite">Visite</a>
     </nav>
@@ -72,6 +74,7 @@
     <a href="#storia">Storia</a>
     <a href="#olio">L'olio</a>
     <a href="#regali">Regali</a>
+    <a href="#adotta">Adotta un olivo</a>
     <a href="#ristoranti">Ristoranti</a>
     <a href="#visite">Visite</a>
     <a href="#faq">Domande</a>
@@ -99,7 +102,7 @@
       <p class="lead">Nella campagna di Matera migliaia di olivi centenari erano stati abbandonati. Li abbiamo ritrovati uno a uno e riportati a dare frutto. Questo è il loro olio.</p>
       <div class="hero__ctas">
         <a class="btn btn--gold" href="#shop">Scegli il formato</a>
-        <a class="btn btn--line" href="#regali">Box regalo di Natale</a>
+        <a class="btn btn--line" href="#regali">Box di Natale</a>
       </div>
     </div>
     <ul class="hero__facts">
@@ -279,9 +282,10 @@
     <div class="tasting" data-reveal>
       <div class="tasting__notes">
         <h3 class="h3">Com'è al gusto</h3>
-        <p>Al naso un fruttato medio-intenso, con sentori erbacei e mandorla verde. In bocca il piccante è persistente, l'amaro equilibrato, il finale lungo.</p>
-        <ul class="notes" aria-label="Note di degustazione">
-          <li>Fruttato medio-intenso</li><li>Erba fresca</li><li>Mandorla verde</li><li>Piccante persistente</li><li>Amaro equilibrato</li>
+        <ul class="palate" aria-label="Note di degustazione">
+          <li><span class="palate__k">Al naso</span><strong class="palate__v">Fruttato medio-intenso</strong><span class="palate__d">Sentori erbacei e di mandorla verde</span></li>
+          <li><span class="palate__k">In bocca</span><strong class="palate__v">Piccante persistente</strong><span class="palate__d">Amaro equilibrato, finale lungo</span></li>
+          <li><span class="palate__k">In tavola</span><strong class="palate__v">A crudo</strong><span class="palate__d">Sul pane, sui legumi, sulle verdure</span></li>
         </ul>
       </div>
       <div>
@@ -399,6 +403,35 @@
   </div>
 </section>
 
+<section class="section" id="adotta" aria-labelledby="adotta-title">
+  <div class="wrap adopt">
+    <figure class="adopt__img" data-reveal>
+      <img src="/img/tour-800.webp" srcset="/img/tour-800.webp 800w, /img/tour-1200.webp 1200w" sizes="(min-width:960px) 560px, 100vw" width="1200" height="800" alt="Visitatori accanto a un olivo centenario" loading="lazy">
+    </figure>
+    <div class="adopt__text">
+      <span class="eyebrow">Adotta un olivo</span>
+      <h2 class="display h2" id="adotta-title" data-reveal>Un olivo<br>centenario<br>a tuo nome</h2>
+      <p class="lead muted">Prenditi cura di uno dei tremila olivi ritrovati. Per un anno è anche un po' tuo, e lo puoi regalare.</p>
+      <ul class="ticks">
+        <li>Una targhetta con il tuo nome sull'albero</li>
+        <li>Il certificato di adozione con la storia del tuo olivo</li>
+        <li>Le foto dell'albero alla fioritura e alla raccolta, su WhatsApp</li>
+        <li>Un litro del suo olio, due bottiglie da 500 ml, a fine raccolta</li>
+        <li>Una visita al tuo olivo, su prenotazione</li>
+      </ul>
+      <div class="row">
+        <p class="price"><strong class="num">49 €</strong><small>per un anno</small></p>
+        <div class="qty" data-product="adozione" data-name="Adozione olivo (1 anno)" data-price="49">
+          <button type="button" data-step="-1" aria-label="Togli un'adozione" disabled>−</button>
+          <output aria-live="polite">0</output>
+          <button type="button" data-step="1" aria-label="Aggiungi un'adozione">+</button>
+        </div>
+      </div>
+      <p class="caption">Se è un regalo, nell'ordine scrivi a nome di chi intestare la targhetta.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="ristoranti" aria-labelledby="ristoranti-title">
   <div class="wrap">
     <div class="section-head section-head--split">
@@ -495,6 +528,10 @@
       <span class="eyebrow">Contatti</span>
       <h2 class="display h2" id="contatti-title" data-reveal>Scrivici,<br>ti rispondiamo noi</h2>
       <p class="lead muted" style="margin-top:1.25rem">Ordini, informazioni, visite: risponde direttamente il prof. Linzalone.</p>
+      <div class="notify">
+        <p><strong>Vuoi l'olio nuovo per primo?</strong> Ti scriviamo su WhatsApp quando esce la prossima raccolta. Niente spam, un messaggio a stagione.</p>
+        <a class="btn btn--line" href="https://wa.me/393393792491?text=Buongiorno%2C%20vorrei%20essere%20avvisato%20su%20WhatsApp%20quando%20esce%20l%27olio%20della%20prossima%20raccolta." target="_blank" rel="noopener">Avvisami alla raccolta</a>
+      </div>
     </div>
     <div class="contact__list">
       <a href="https://wa.me/393393792491" target="_blank" rel="noopener"><span>WhatsApp</span><strong class="num">+39 339 379 2491</strong></a>
@@ -524,6 +561,7 @@
           <li><a href="#storia">La storia</a></li>
           <li><a href="#olio">L'olio</a></li>
           <li><a href="#regali">Regali</a></li>
+          <li><a href="#adotta">Adotta un olivo</a></li>
           <li><a href="#ristoranti">Ristoranti e negozi</a></li>
           <li><a href="#faq">Domande frequenti</a></li>
         </ul>
@@ -560,7 +598,7 @@
 </div>
 
 <script type="importmap">{"imports":{"three":"/assets/vendor/three.module.min.js"}}</script>
-<script src="/assets/site.js" defer></script>
-<script type="module" src="/assets/bottle3d.js"></script>
+<script src="/assets/site.js?v=6" defer></script>
+<script type="module" src="/assets/bottle3d.js?v=6"></script>
 </body>
 </html>
