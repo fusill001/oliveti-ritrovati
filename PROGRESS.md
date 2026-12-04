@@ -9,9 +9,19 @@
 - SEO: canonical, OG image 1200x630, JSON-LD Organization + Product, sitemap.xml, robots.txt, 404.html
 - `vercel.json`: cleanUrls, redirect /natale → /#regali, cache immagini/font 7 giorni, header di sicurezza, /outreach noindex
 - Lighthouse mobile: Accessibilità 100, Best practices 100, SEO 100
+- Hero 3D (`public/assets/bottle3d.js`, three.js r187 self-hosted in `assets/vendor/`): bottiglia costruita in codice con etichetta vera (`img/label.webp` + `label-orm.webp` per la lamina oro); allo scroll ruota sui versi di Omero, svita il tappo, si inclina e versa olio verde. Attiva solo con WebGL2 e senza reduced-motion (classe `has-3d` decisa nell'head); altrimenti resta la foto
+- Header di sicurezza: CSP, X-Frame-Options, COOP (vercel.json)
+- Audit 04/12: sicurezza+SEO e posizionamento+concorrenti (vedi sotto)
 
 ### 🔧 In sviluppo
 - Nessuno
+
+### ⚠️ Audit 04/12 — da decidere con Emanuele
+- CRITICO: /outreach è pubblico con ~480 contatti di terzi e password nel sorgente (anche nella storia git, commit 116433b)
+- Prezzi sotto i concorrenti storytelling (26–50 €/L): segnala "olio comune"; valutare 12/36/55 €
+- Spedizione a costo fisso scritto (oggi "caso per caso") e metodi di pagamento
+- Offerta "Adotta un olivo" (concorrenti: Ager Oliva 59 €, Olivami 32 €)
+- Pagine /privacy e /condizioni (recesso, garanzia), Reg. UE 1169/2011 art. 14
 
 ### ❌ Non ancora fatto
 - P.IVA / REA nel footer (obbligatori D.Lgs 70/2003): dato mancante
