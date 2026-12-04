@@ -1,2 +1,5 @@
 .vercel
 .env*
+outreach/contacts.csv
+outreach/wa_messages.txt
+*.csv

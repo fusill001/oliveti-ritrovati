@@ -129,20 +129,7 @@ Società Cooperativa OLIVETI RITROVATI — costola della Comunità Slow Food OLI
 
 ## STACK TECNICO
 
-```
-Tipo:           Static HTML — NESSUN framework
-Deploy:         Vercel (outputDirectory: "public")
-File principale: public/index.html
-Animazioni:     GSAP 3.12.5 + ScrollTrigger (cdnjs CDN)
-Three.js:       r134 — bottiglia 3D GLB con rotazione scroll-driven
-Font:           Salmond (Bold/Medium woff2 + bold.ttf) + GraphikX Medium otf
-Deploy cmd:     cd workspaces/oliveti-ritrovati && vercel --prod
-```
-
-### vercel.json
-```json
-{ "outputDirectory": "public", "rewrites": [{"source": "/(.*)", "destination": "/index.html"}] }
-```
+> Sezione superata (GSAP, GLB, r134 non ci sono più). Stack, deploy e decisioni aggiornati: **`PROJECT.md`**. Segreti: **`CREDENTIALS.md`**.
 
 ---
 
@@ -386,6 +373,6 @@ uv run python social/publish.py --schedule
 ## NOTE OPERATIVE
 
 - Il server locale gira su: `uv run python -m http.server 9292` nella cartella `public/`
-- Deploy Vercel: `vercel --prod` dalla root del workspace
+- Deploy: `git push origin redesign:main` dal worktree `oliveti-redesign` (vedi PROJECT.md)
 - Python: sempre `uv run python script.py` (il sistema intercetta python3 diretto)
 - Git repo: https://github.com/fusill001/oliveti-ritrovati.git
