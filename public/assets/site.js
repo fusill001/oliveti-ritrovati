@@ -55,7 +55,7 @@
       `Totale prodotti: ${eur(total)}`,
       '',
       'Nome: ',
-      'Consegna a (città) oppure ritiro a Matera: ',
+      'Indirizzo di consegna (via, CAP, città) oppure ritiro a Matera: ',
     ].join('\n');
     sendEl.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {}
@@ -101,7 +101,7 @@
       bottle.style.setProperty('--bottle-r', `${-6 + p * 14}deg`);
     };
     addEventListener('scroll', () => {
-      if (visible && !ticking) { ticking = true; requestAnimationFrame(tilt); }
+      if (visible && !ticking && !document.documentElement.classList.contains('has-3d')) { ticking = true; requestAnimationFrame(tilt); }
     }, { passive: true });
   }
 })();
